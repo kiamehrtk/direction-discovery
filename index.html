@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction discovery</title>
+<meta name="claude:search" content="Presentation hub for a direction discovery session: an overview deck of three visual directions for a workplace recovery brand, each opening its own slide presentation with website and social media mockups, and a way back to the overview.">
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#111}
+</style></head>
+<body>
+<iframe id="view" src="overview.html" title="Direction discovery" allow="fullscreen"></iframe>
+<script>
+{
+  const view = document.getElementById('view');
+  view.addEventListener('load', () => {
+    try { view.contentWindow.postMessage({ deckShell: 1 }, '*'); view.contentWindow.focus(); } catch (e) {}
+  });
+  window.addEventListener('message', (e) => {
+    if (e.source !== view.contentWindow || !e.data) return;
+    if (e.data.deck === 'title' && typeof e.data.t === 'string') document.title = e.data.t;
+    if (e.data.deck === 'fs') {
+      try {
+        const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+        if (r && r.catch) r.catch(() => {});
+      } catch (err) {}
+      try { view.contentWindow.focus(); } catch (err) {}
+    }
+  });
+}
+</script>
+</body></html>

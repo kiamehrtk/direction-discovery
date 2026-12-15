@@ -1,0 +1,83 @@
+/* Shared slide engine — Direction Discovery decks
+   Every slide is a fixed 1920×1080 canvas, scaled to fit the window.
+   Direction-specific styling lives in each deck's own <style>. */
+
+@font-face { font-family: "Neue Montreal"; src: url("fonts/NeueMontreal-Light.otf") format("opentype"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Neue Montreal"; src: url("fonts/NeueMontreal-Regular.otf") format("opentype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Neue Montreal"; src: url("fonts/NeueMontreal-Italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Neue Montreal"; src: url("fonts/NeueMontreal-Medium.otf") format("opentype"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Light.otf") format("opentype"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Regular.otf") format("opentype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Medium.otf") format("opentype"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Bold.otf") format("opentype"); font-weight: 700; font-display: block; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--stage, #1a1c18);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: none; }
+
+.deck { position: fixed; inset: 0; }
+.slide {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  margin: -540px 0 0 -960px;
+  overflow: hidden;
+  transform: scale(var(--scale, 0.5));
+  transform-origin: 50% 50%;
+  opacity: 0; visibility: hidden;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+.slide.is-active { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+
+/* Presenter HUD */
+.hud {
+  position: fixed; right: 18px; bottom: 14px; z-index: 10;
+  font: 500 13px/1 var(--hud-font, inherit); color: rgba(255,255,255,.55);
+  display: flex; gap: 14px; align-items: center;
+  opacity: 0; transition: opacity .3s;
+  user-select: none;
+}
+body:hover .hud { opacity: 1; }
+.hud button { all: unset; cursor: pointer; padding: 6px 8px; border-radius: 6px; }
+.hud button:hover { background: rgba(255,255,255,.12); color: #fff; }
+.hud a.back { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 6px; margin-right: 6px; }
+.hud a.back:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* Screenshot mode (?slide=N&shot): one slide, 1:1, no HUD */
+body.shot .hud { display: none; }
+body.shot .slide { transition: none; }
+
+/* Print / PDF: one slide per page, unscaled */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  body { background: none; overflow: visible; }
+  .deck { position: static; }
+  .hud { display: none !important; }
+  .slide {
+    position: relative; left: 0; top: 0; margin: 0;
+    transform: none !important; opacity: 1 !important; visibility: visible !important;
+    break-after: page; page-break-after: always;
+  }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Logo placeholder: a solid tinted block in the deck's own type. No dashed lines, no system/mono font. */
+.logo-ph {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 1em; padding: 0 .6em;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font-family: inherit; font-weight: 500; font-style: normal;
+  letter-spacing: 0; text-transform: none;
+  white-space: nowrap; vertical-align: middle;
+}
+.logo-ph::before { content: "Logo"; font-size: .42em; line-height: 1; opacity: .85; }
+.logo-ph.sq { border-radius: 0; }
+.avatar-ph { border-radius: 50%; display: block; flex: none; }

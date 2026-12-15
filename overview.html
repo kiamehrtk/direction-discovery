@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview · Direction Discovery</title>
+<meta name="claude:search" content="Overview deck for a direction discovery session: three visual directions for a workplace recovery brand, compared side by side with palettes, type and a scored chart. Click a direction to open its presentation.">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+  :root{
+    --paper:#F3F2EC; --ink:#14160F; --ink-2:rgba(20,22,15,.62); --ink-3:rgba(20,22,15,.42);
+    --rule:rgba(20,22,15,.16); --rule-2:rgba(20,22,15,.32);
+    /* A */ --pine:#081F0A; --forest:#1D3B1A; --moss:#799172; --sage:#D0DBC3; --mist:#EFF3E9;
+    /* B */ --b-ink:#10110D; --olive:#52563B; --lichen:#8A8C77; --oat:#C8CAAC; --chalk:#FFFEF8;
+  }
+  body{ --stage:#1b1c17; --hud-font:"Neue Montreal", sans-serif; }
+  .slide{ background:var(--paper); color:var(--ink); font-family:"Neue Montreal", sans-serif; font-weight:400; }
+  .slide *{ margin:0; }
+
+  /* chrome */
+  .hdr{ position:absolute; left:96px; right:96px; top:56px; display:flex; justify-content:space-between; align-items:baseline;
+        font-size:20px; font-weight:500; letter-spacing:-.005em; }
+  .hdr .r{ display:flex; gap:28px; color:var(--ink-2); font-weight:400; }
+  .hdr .r b{ font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .hdr::after{ content:""; position:absolute; left:0; right:0; top:42px; height:1px; background:var(--rule); }
+  .ftr{ position:absolute; left:96px; right:96px; bottom:52px; display:flex; justify-content:space-between;
+        font-size:18px; color:var(--ink-3); }
+  .title{ position:absolute; left:96px; top:150px; font-size:68px; line-height:1; font-weight:400; letter-spacing:-.02em; }
+  .lede{ position:absolute; left:96px; top:240px; width:780px; font-size:24px; line-height:1.4; color:var(--ink-2); }
+  .eyebrow{ font-size:20px; font-weight:500; letter-spacing:-.005em; color:var(--ink-3); }
+
+  /* 01 cover */
+  .s-cover .big{ position:absolute; left:84px; top:286px; font-size:272px; line-height:.88; letter-spacing:-.045em; font-weight:400; }
+  .s-cover .meta{ position:absolute; left:96px; bottom:120px; font-size:30px; letter-spacing:-.01em; }
+  .s-cover .note{ position:absolute; left:96px; bottom:76px; font-size:22px; color:var(--ink-2); }
+  .s-cover .ab{ position:absolute; right:96px; bottom:72px; width:560px; font-size:22px; }
+  .s-cover .ab div{ display:flex; align-items:center; gap:18px; padding:11px 0; border-top:1px solid var(--rule); }
+  .s-cover .ab div:last-child{ border-bottom:1px solid var(--rule); }
+  .s-cover .ab .k{ width:34px; color:var(--ink-3); font-weight:500; }
+  .s-cover .ab .v{ flex:1; }
+  .s-cover .ab .sw{ display:flex; }
+  .s-cover .ab .sw i{ width:22px; height:22px; display:block; }
+  .s-cover .ab .sw.b{ gap:4px; } .s-cover .ab .sw.b i{ border-radius:50%; }
+  .s-cover .ab .sw.c{ gap:4px; } .s-cover .ab .sw.c i{ border-radius:6px; }
+  .s-cover .rule{ position:absolute; left:96px; right:96px; top:690px; height:1px; background:var(--rule); }
+  .s-cover .strips{ position:absolute; right:96px; top:150px; display:flex; gap:20px; }
+  .s-cover .strips figure{ position:relative; width:172px; height:610px; overflow:hidden; }
+  .s-cover .strips img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .s-cover .strips figcaption{ position:absolute; left:18px; top:18px; font-size:19px; line-height:1.1; font-weight:500; letter-spacing:-.005em; }
+  .s-cover .strips .sc{ border-radius:20px; }
+  .s-cover .strips .sc img{ object-position:30% 50%; }
+  .s-cover .strips .sc figcaption{ color:#fff; font-family:"Satoshi", sans-serif; font-weight:700; letter-spacing:-.01em; }
+  .s-cover .strips .sa img{ object-position:4% 50%; filter:saturate(.95) contrast(1.03); }
+  .s-cover .strips .sa figcaption{ color:var(--mist); }
+  .s-cover .strips .sb{ border-radius:24px; }
+  .s-cover .strips .sb img{ object-position:34% 50%; }
+  .s-cover .strips .sb figcaption{ color:var(--b-ink); opacity:.7; font-family:"Satoshi", sans-serif; }
+
+  /* 02 how to read */
+  .cols2{ position:absolute; left:96px; right:96px; top:372px; display:grid; grid-template-columns:repeat(2,1fr); gap:96px; }
+  .cols2 .col p{ max-width:680px; min-height:0; }
+  .cols2 .col p + p{ margin-top:18px; }
+  .cols2 .col ul{ min-height:0; }
+  .cols3{ position:absolute; left:96px; right:96px; top:372px; display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+  .col{ border-top:1px solid var(--rule-2); padding-top:28px; }
+  .col .n{ display:block; font-size:84px; line-height:1; font-weight:300; letter-spacing:-.04em; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+  .col h3{ font-size:44px; line-height:1.05; letter-spacing:-.025em; font-weight:400; margin-top:44px; }
+  .col p{ font-size:24px; line-height:1.42; color:var(--ink-2); margin-top:24px; max-width:470px; min-height:4.26em; }
+  .col ul{ list-style:none; padding:0; margin-top:28px; min-height:169px; border-bottom:1px solid var(--rule); }
+  .col li{ font-size:22px; height:56px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; align-items:center; }
+  .col li .logo-ph{ font-size:34px; }
+  .col li span{ color:var(--ink-3); }
+  .col li s{ text-decoration:none; color:var(--ink-3); }
+
+  /* 03 three directions */
+  .cards{ position:absolute; left:96px; right:96px; top:262px; bottom:112px; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .card{ position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .card .ph{ position:relative; overflow:hidden; flex:none; }
+  .card .ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .card .bd{ flex:1; display:flex; flex-direction:column; }
+  .card .kw{ font-size:21px; line-height:1.3; margin-top:14px; }
+  .card .pal{ display:flex; margin-top:28px; margin-bottom:24px; }
+  .card .pal div{ flex:1; min-width:0; }
+  .card .pal i{ display:block; height:42px; }
+  .card .pal small{ display:block; font-size:16px; margin-top:10px; line-height:1.25; opacity:.85; white-space:nowrap; }
+  .card .pal small span{ display:block; font-size:14px; opacity:.75; font-variant-numeric:tabular-nums; }
+  .card .foot{ margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:18px; gap:16px; }
+  .card a{ color:inherit; text-decoration:none; }
+  .card .tyname{ opacity:.75; }
+  .card .hit{ position:absolute; inset:0; z-index:5; cursor:pointer; }
+  .card{ transition:transform .35s ease, box-shadow .35s ease; }
+  .card:hover{ transform:translateY(-6px); }
+
+  .card.a{ background:var(--sage); color:var(--pine); }
+  .card.a .ph{ height:262px; }
+  .card.a .ph img{ object-position:4% 50%; filter:saturate(.95) contrast(1.03); }
+  .card.a .ph::after{ content:""; position:absolute; inset:0; z-index:1;
+        background:linear-gradient(90deg, rgba(8,31,10,.62) 0%, rgba(8,31,10,.35) 30%, rgba(8,31,10,0) 52%); }
+  .card.a .sign{ position:absolute; left:28px; top:28px; z-index:2; color:var(--mist); width:176px; }
+  .card.a .sign .t{ font-size:24px; line-height:1.04; letter-spacing:-.03em; }
+  .card.a .sign .t em{ font-family:Georgia, serif; font-style:italic; letter-spacing:-.01em; }
+  .card.a .sign hr{ border:0; height:1px; background:rgba(239,243,233,.45); margin:18px 0 12px; }
+  .card.a .sign small{ font-size:14px; opacity:.8; }
+  .card.a .bd{ padding:34px 36px 32px; }
+  .card.a h2{ font-size:62px; line-height:.95; letter-spacing:-.035em; font-weight:400; }
+  .card.a h2 em{ font-family:Georgia, serif; font-style:italic; letter-spacing:-.02em; }
+  .card.a .foot{ border-top:1px solid rgba(29,59,26,.35); padding-top:18px; }
+  .card.a .open{ display:inline-flex; align-items:center; gap:12px; background:var(--pine); color:var(--mist); padding:13px 18px; font-size:17px; font-weight:500; white-space:nowrap; }
+
+  .card.b{ background:linear-gradient(160deg, #F2F2E6 0%, #E3E4D1 100%); color:var(--olive); border-radius:28px;
+           box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 1px rgba(82,86,59,.14), 0 24px 48px -28px rgba(16,17,13,.35);
+           font-family:"Satoshi", sans-serif; padding:14px; }
+  .card.b .ph{ height:248px; border-radius:20px; }
+  .card.b .ph img{ object-position:50% 30%; }
+  .card.b .glass{ position:absolute; left:20px; bottom:20px; display:flex; align-items:center; gap:14px; padding:12px 20px 12px 14px;
+                  border-radius:18px; background:rgba(255,254,248,.38); border:1px solid rgba(255,255,255,.6);
+                  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); color:var(--chalk); }
+  .card.b .glass svg{ width:46px; height:46px; }
+  .card.b .glass .tm{ font-size:34px; font-weight:300; letter-spacing:-.02em; line-height:1; }
+  .card.b .glass small{ display:block; font-size:14px; margin-top:4px; opacity:.9; }
+  .card.b .bd{ padding:34px 22px 18px; }
+  .card.b h2{ font-size:62px; line-height:.95; letter-spacing:-.035em; font-weight:300; color:var(--b-ink); }
+  .card.b .kw{ color:var(--olive); }
+  .card.b .pal{ gap:8px; }
+  .card.b .pal i{ border-radius:12px; }
+  .card.b .foot{ color:var(--olive); }
+  .card.b .open{ display:inline-flex; align-items:center; gap:12px; background:var(--olive); color:var(--chalk); padding:13px 20px 13px 24px; border-radius:999px; font-size:17px; font-weight:500; white-space:nowrap; }
+
+  .card.c{ background:#fff; color:#082F1A; border-radius:28px; font-family:"Satoshi", sans-serif; padding:14px;
+           box-shadow:0 0 0 1px rgba(8,47,26,.1), 0 24px 48px -30px rgba(8,47,26,.35); }
+  .card.c .ph{ height:248px; border-radius:20px; background:#E4F2DF; }
+  .card.c .ph img{ object-position:50% 52%; }
+  .card.c .chip{ position:absolute; left:18px; top:18px; padding:10px 16px 11px; border-radius:14px;
+                 background:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.85);
+                 backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+  .card.c .chip b{ display:block; font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.1; }
+  .card.c .chip small{ display:block; font-size:13px; font-weight:500; color:#00694B; margin-top:3px; }
+  .card.c .bd{ padding:34px 22px 18px; }
+  .card.c h2{ font-size:62px; line-height:.95; letter-spacing:-.04em; font-weight:700; }
+  .card.c .kw{ color:#00694B; font-weight:500; }
+  .card.c .pal{ gap:8px; }
+  .card.c .pal i{ border-radius:12px; }
+  .card.c .foot{ color:#00694B; }
+  .card.c .tyname{ font-weight:500; }
+  .card.c .open{ display:inline-flex; align-items:center; gap:12px; background:#008550; color:#fff; padding:13px 20px 13px 24px; border-radius:999px; font-size:17px; font-weight:700; white-space:nowrap; }
+
+  /* 04 at a glance */
+  .glance{ position:absolute; left:96px; right:96px; top:282px; display:grid; grid-template-columns:1fr 1fr; column-gap:112px; row-gap:30px; }
+  .grp h3{ font-size:26px; font-weight:500; letter-spacing:-.015em; line-height:1; padding-bottom:16px; border-bottom:1px solid var(--rule); margin-bottom:6px; }
+  .br{ display:grid; grid-template-columns:200px 1fr 72px; align-items:center; height:40px; gap:24px; }
+  .br .nm{ font-size:19px; color:var(--ink-2); }
+  .br .tr{ position:relative; height:10px; border-radius:999px; background:rgba(20,22,15,.07); overflow:hidden; }
+  .br .tr i{ position:absolute; left:0; top:0; bottom:0; border-radius:999px; display:block; }
+  .br .sc{ font-size:20px; font-weight:500; text-align:right; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .br .sc small{ font-size:15px; font-weight:400; color:var(--ink-3); margin-left:2px; }
+  .br.sg .tr i, .glance-key .sg i{ background:var(--forest); }
+  .br.os .tr i, .glance-key .os i{ background:var(--lichen); }
+  .br.gr .tr i, .glance-key .gr i{ background:#00694B; }
+  .glance-key{ position:absolute; left:96px; right:96px; bottom:104px; display:flex; align-items:center; gap:36px; font-size:20px; }
+  .glance-key .k{ display:flex; align-items:center; gap:12px; }
+  .glance-key .k i{ width:28px; height:10px; border-radius:999px; display:block; }
+  .glance-key .fn{ margin-left:auto; color:var(--ink-3); font-size:18px; }
+
+  /* 05 discussion */
+  .qs{ position:absolute; left:96px; top:300px; bottom:112px; width:1000px; list-style:none; padding:0; display:flex; flex-direction:column; }
+  .qs li{ flex:1; display:grid; grid-template-columns:84px 1fr; align-content:center; border-top:1px solid var(--rule); align-items:baseline; }
+  .qs li:last-child{ border-bottom:1px solid var(--rule); }
+  .qs .n{ font-size:20px; font-weight:500; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+  .qs .q{ font-size:36px; line-height:1.15; letter-spacing:-.022em; }
+  .decide{ position:absolute; left:1176px; right:96px; top:300px; bottom:112px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; }
+  .box{ border:1px solid var(--rule-2); border-radius:6px; padding:24px 26px; display:flex; flex-direction:column; background:rgba(255,255,255,.38); }
+  .box.blend{ background:transparent; }
+  .box .h{ display:flex; align-items:center; gap:14px; }
+  .box .h .mk{ position:static; margin:0; width:38px; height:38px; font-size:18px; }
+  .box .h strong{ font-size:26px; font-weight:400; letter-spacing:-.02em; }
+  .box .h .note{ margin-left:auto; font-size:19px; color:var(--ink-2); }
+  .box .lines{ margin-top:auto; }
+  .box .lines i{ display:block; height:48px; border-bottom:1px solid var(--rule); }
+  .blend .split{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:auto; }
+  .blend .split p{ font-size:19px; color:var(--ink-2); }
+  .duo{ position:relative; width:46px; height:38px; flex:none; }
+  .duo i{ position:absolute; width:22px; height:22px; display:block; }
+  .duo .sq{ left:0; top:2px; background:var(--forest); }
+  .duo .ci{ left:12px; top:14px; border-radius:50%; background:var(--oat); box-shadow:inset 0 0 0 1.5px var(--olive); }
+  .duo .rs{ left:24px; top:4px; border-radius:6px; background:#00694B; }
+  .decide-cap{ position:absolute; left:1176px; top:252px; font-size:20px; font-weight:500; letter-spacing:-.005em; color:var(--ink-3); }
+
+  /* 06 next */
+  .tl{ position:absolute; left:96px; right:96px; top:310px; display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+  .tl::before{ content:""; position:absolute; left:0; right:0; top:15px; height:1.5px; background:var(--rule-2); }
+  .st{ position:relative; }
+  .st .dot{ width:32px; height:32px; border-radius:50%; border:1.5px solid var(--ink); background:var(--paper); position:relative; z-index:1; }
+  .st.now .dot{ background:var(--ink); }
+  .st .when{ margin-top:40px; font-size:20px; font-weight:500; letter-spacing:-.005em; color:var(--ink-3); }
+  .st h3{ margin-top:16px; font-size:52px; line-height:1.04; letter-spacing:-.028em; font-weight:400; }
+  .st h3 span{ color:var(--ink-3); }
+  .st p{ margin-top:22px; font-size:23px; line-height:1.42; color:var(--ink-2); max-width:480px; }
+  .st .tags{ margin-top:28px; display:flex; flex-wrap:wrap; gap:10px; max-width:520px; }
+  .st .tags span{ font-size:17px; padding:9px 14px; border:1px solid var(--rule-2); border-radius:6px; color:var(--ink-2); }
+  .st.now .tags span{ border-color:var(--ink); color:var(--ink); }
+  .need{ position:absolute; left:96px; right:96px; bottom:132px; }
+  .need h4{ font-size:20px; font-weight:500; letter-spacing:-.005em; color:var(--ink-3); margin-bottom:22px; }
+  .need ul{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+  .need li{ font-size:30px; line-height:1.25; letter-spacing:-.015em; border-top:1px solid var(--rule-2); padding-top:22px; display:flex; gap:20px; }
+  .need li span{ flex:none; font-size:18px; font-weight:500; color:var(--ink-3); padding-top:8px; font-variant-numeric:tabular-nums; }
+</style></head>
+<body><main class="deck">
+
+<!-- 01 · Cover -->
+<section class="slide s-cover">
+  <div class="hdr"><span>Overview</span><span class="r"><b>01 / 05</b></span></div>
+  <h1 class="big">Direction<br>discovery</h1>
+  <div class="strips">
+    <figure class="sa"><img src="assets/img/sg-room.jpg" alt=""><figcaption>Sage<br>Grid</figcaption></figure>
+    <figure class="sb"><img src="assets/img/ol-moss.jpg" alt=""><figcaption>Olive<br>Sequence</figcaption></figure>
+    <figure class="sc"><img src="assets/img/gr-leaf.jpg" alt=""><figcaption>Green<br>Recovery</figcaption></figure>
+  </div>
+  <div class="rule" style="top:auto;bottom:250px"></div>
+  <p class="meta">Session 01 · 15 December 2026</p>
+  <p class="note">Three directions to react to. Not a logo, not a final identity.</p>
+  <div class="ab">
+    <div><span class="k">01</span><span class="v">Sage Grid</span>
+      <span class="sw"><i style="background:#081F0A"></i><i style="background:#1D3B1A"></i><i style="background:#799172"></i><i style="background:#D0DBC3"></i><i style="background:#EFF3E9;box-shadow:inset 0 0 0 1px rgba(20,22,15,.15)"></i></span></div>
+    <div><span class="k">02</span><span class="v">Olive Sequence</span>
+      <span class="sw b"><i style="background:#10110D"></i><i style="background:#52563B"></i><i style="background:#8A8C77"></i><i style="background:#C8CAAC"></i><i style="background:#FFFEF8;box-shadow:inset 0 0 0 1px rgba(20,22,15,.15)"></i></span></div>
+    <div><span class="k">03</span><span class="v">Green Recovery</span>
+      <span class="sw c"><i style="background:#082F1A"></i><i style="background:#00694B"></i><i style="background:#008550"></i><i style="background:#B6EE9D"></i><i style="background:#E4F2DF;box-shadow:inset 0 0 0 1px rgba(20,22,15,.15)"></i></span></div>
+  </div>
+</section>
+
+<!-- 02 · How to read today -->
+<section class="slide">
+  <div class="hdr"><span>Direction discovery</span><span class="r"><span>How to read today</span><b>02 / 05</b></span></div>
+  <h2 class="title">How to read today</h2>
+  <p class="lede">This is a conversation about feeling, not a sign-off. React first, reason later.</p>
+  <div class="cols2">
+    <div class="col"><span class="n">01</span>
+      <h3>What you’ll see</h3>
+      <p>Three directions, each its own mix of colour, shade and design style. Today is about discovering which of them feels like you.</p>
+      <p>Then we see each one at work: mockups of how it could look on a website and on social media.</p>
+    </div>
+    <div class="col"><span class="n">02</span>
+      <h3>What we need from you</h3>
+      <p>Gut reactions. What feels like you, what doesn’t, and what you’d take from each.</p>
+      <ul><li>Feels like us<span>keep</span></li><li>Doesn’t feel like us<span>lose</span></li></ul>
+    </div>
+  </div>
+  <div class="ftr"><span>Session 01 · 15 December 2026</span><span>Overview</span></div>
+</section>
+
+<!-- 03 · Two directions -->
+<section class="slide">
+  <div class="hdr"><span>Direction discovery</span><span class="r"><span>Three directions</span><b>03 / 05</b></span></div>
+  <h2 class="title">Three directions, side by side</h2>
+  <div class="cards">
+    <article class="card a">
+      <a class="hit" href="sage-grid.html" aria-label="Open Sage Grid"></a>
+      <div class="ph">
+        <img src="assets/img/sg-room.jpg" alt="Zero-gravity lounger beside a deep green wall">
+        <div class="sign"><p class="t">Zero gravity<br>in the middle of<br><em>a working day.</em></p><hr><small>Zero-gravity lounger</small></div>
+      </div>
+      <div class="bd">
+        <h2>Sage <em>Grid</em></h2>
+        <p class="kw">Grounded, editorial, structured</p>
+        <div class="pal">
+          <div><i style="background:#081F0A"></i><small>Pine<span>#081F0A</span></small></div>
+          <div><i style="background:#1D3B1A"></i><small>Forest<span>#1D3B1A</span></small></div>
+          <div><i style="background:#799172"></i><small>Moss<span>#799172</span></small></div>
+          <div><i style="background:#D0DBC3;box-shadow:inset 0 0 0 1px rgba(29,59,26,.25)"></i><small>Sage<span>#D0DBC3</span></small></div>
+          <div><i style="background:#EFF3E9"></i><small>Mist<span>#EFF3E9</span></small></div>
+        </div>
+        <div class="foot">
+          <span class="tyname">Neue Montreal + <em style="font-family:Georgia,serif">Georgia Italic</em></span>
+          <a class="open" href="sage-grid.html">Open deck <span>→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="card b">
+      <a class="hit" href="olive-sequence.html" aria-label="Open Olive Sequence"></a>
+      <div class="ph">
+        <img src="assets/img/ol-recline.jpg" alt="Woman reclining with eyes closed in warm light">
+        <div class="glass">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor"><path d="M28.00 6.50L28.00 2.00M31.36 6.76L32.07 2.32M34.64 7.55L36.03 3.27M37.76 8.84L39.80 4.83M40.64 10.61L43.28 6.97M43.20 12.80L46.38 9.62M45.39 15.36L49.03 12.72M47.16 18.24L51.17 16.20M48.45 21.36L52.73 19.97M49.24 24.64L53.68 23.93M49.50 28.00L54.00 28.00M49.24 31.36L53.68 32.07M48.45 34.64L52.73 36.03M47.16 37.76L51.17 39.80M45.39 40.64L49.03 43.28M43.20 43.20L46.38 46.38M40.64 45.39L43.28 49.03M37.76 47.16L39.80 51.17M34.64 48.45L36.03 52.73M31.36 49.24L32.07 53.68M28.00 49.50L28.00 54.00M24.64 49.24L23.93 53.68M21.36 48.45L19.97 52.73M18.24 47.16L16.20 51.17M15.36 45.39L12.72 49.03M12.80 43.20L9.62 46.38M10.61 40.64L6.97 43.28M8.84 37.76L4.83 39.80M7.55 34.64L3.27 36.03M6.76 31.36L2.32 32.07M6.50 28.00L2.00 28.00M6.76 24.64L2.32 23.93M7.55 21.36L3.27 19.97M8.84 18.24L4.83 16.20M10.61 15.36L6.97 12.72M12.80 12.80L9.62 9.62M15.36 10.61L12.72 6.97M18.24 8.84L16.20 4.83M21.36 7.55L19.97 3.27M24.64 6.76L23.93 2.32" stroke-width="1.2" stroke-linecap="round" opacity=".9"/><path d="M24 21v14M32 21v14" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><div class="tm">10:00</div><small>Lounger program · Zero-gravity reset</small></div>
+        </div>
+      </div>
+      <div class="bd">
+        <h2>Olive Sequence</h2>
+        <p class="kw">Soft, warm, calm technology</p>
+        <div class="pal">
+          <div><i style="background:#10110D"></i><small>Ink<span>#10110D</span></small></div>
+          <div><i style="background:#52563B"></i><small>Olive<span>#52563B</span></small></div>
+          <div><i style="background:#8A8C77"></i><small>Lichen<span>#8A8C77</span></small></div>
+          <div><i style="background:#C8CAAC;box-shadow:inset 0 0 0 1px rgba(82,86,59,.18)"></i><small>Oat<span>#C8CAAC</span></small></div>
+          <div><i style="background:#FFFEF8;box-shadow:inset 0 0 0 1px rgba(82,86,59,.2)"></i><small>Chalk<span>#FFFEF8</span></small></div>
+        </div>
+        <div class="foot">
+          <span class="tyname">Satoshi</span>
+          <a class="open" href="olive-sequence.html">Open deck <span>→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="card c">
+      <a class="hit" href="green-recovery.html" aria-label="Open Green Recovery"></a>
+      <div class="ph">
+        <img src="assets/img/gr-chair.jpg" alt="Full-body massage chair in a calm, minimal room">
+        <div class="chip"><b>Massage chair</b><small>Model 01 · Canopy leather</small></div>
+      </div>
+      <div class="bd">
+        <h2>Green Recovery</h2>
+        <p class="kw">Scientific, modern, precise</p>
+        <div class="pal">
+          <div><i style="background:#082F1A"></i><small>Canopy<span>#082F1A</span></small></div>
+          <div><i style="background:#00694B"></i><small>RAL 6016<span>#00694B</span></small></div>
+          <div><i style="background:#008550"></i><small>RAL 6024<span>#008550</span></small></div>
+          <div><i style="background:#B6EE9D"></i><small>Sprout<span>#B6EE9D</span></small></div>
+          <div><i style="background:#E4F2DF;box-shadow:inset 0 0 0 1px rgba(8,47,26,.12)"></i><small>Mist<span>#E4F2DF</span></small></div>
+        </div>
+        <div class="foot">
+          <span class="tyname">Satoshi Bold</span>
+          <a class="open" href="green-recovery.html">Open deck <span>→</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="ftr"><span>Same skeleton in all three files. Compare them page by page.</span><span>Overview</span></div>
+</section>
+
+<!-- 04 · At a glance -->
+<section class="slide">
+  <div class="hdr"><span>Direction discovery</span><span class="r"><span>At a glance</span><b>04 / 05</b></span></div>
+  <h2 class="title">The differences at a glance</h2>
+  <div class="glance">
+    <div class="grp"><h3>Scientific & data-driven</h3><div class="br sg"><span class="nm">Sage Grid</span><span class="tr"><i style="width:50%"></i></span><span class="sc">2.5<small>/5</small></span></div><div class="br os"><span class="nm">Olive Sequence</span><span class="tr"><i style="width:30%"></i></span><span class="sc">1.5<small>/5</small></span></div><div class="br gr"><span class="nm">Green Recovery</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div></div>
+    <div class="grp"><h3>Premium & sophisticated</h3><div class="br sg"><span class="nm">Sage Grid</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div><div class="br os"><span class="nm">Olive Sequence</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div><div class="br gr"><span class="nm">Green Recovery</span><span class="tr"><i style="width:70%"></i></span><span class="sc">3.5<small>/5</small></span></div></div>
+    <div class="grp"><h3>Warm & human-centred</h3><div class="br sg"><span class="nm">Sage Grid</span><span class="tr"><i style="width:60%"></i></span><span class="sc">3<small>/5</small></span></div><div class="br os"><span class="nm">Olive Sequence</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div><div class="br gr"><span class="nm">Green Recovery</span><span class="tr"><i style="width:60%"></i></span><span class="sc">3<small>/5</small></span></div></div>
+    <div class="grp"><h3>Technology & innovation</h3><div class="br sg"><span class="nm">Sage Grid</span><span class="tr"><i style="width:50%"></i></span><span class="sc">2.5<small>/5</small></span></div><div class="br os"><span class="nm">Olive Sequence</span><span class="tr"><i style="width:70%"></i></span><span class="sc">3.5<small>/5</small></span></div><div class="br gr"><span class="nm">Green Recovery</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div></div>
+    <div class="grp"><h3>Corporate credibility</h3><div class="br sg"><span class="nm">Sage Grid</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div><div class="br os"><span class="nm">Olive Sequence</span><span class="tr"><i style="width:60%"></i></span><span class="sc">3<small>/5</small></span></div><div class="br gr"><span class="nm">Green Recovery</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div></div>
+    <div class="grp"><h3>Visual softness</h3><div class="br sg"><span class="nm">Sage Grid</span><span class="tr"><i style="width:40%"></i></span><span class="sc">2<small>/5</small></span></div><div class="br os"><span class="nm">Olive Sequence</span><span class="tr"><i style="width:90%"></i></span><span class="sc">4.5<small>/5</small></span></div><div class="br gr"><span class="nm">Green Recovery</span><span class="tr"><i style="width:60%"></i></span><span class="sc">3<small>/5</small></span></div></div>
+  </div>
+  <div class="glance-key">
+    <span class="k sg"><i></i>Sage Grid</span><span class="k os"><i></i>Olive Sequence</span><span class="k gr"><i></i>Green Recovery</span>
+    <span class="fn">A qualitative assessment by the studio, not the result of quantitative research.</span>
+  </div>
+  <div class="ftr"><span>Session 01 · 15 December 2026</span><span>Overview</span></div>
+</section>
+
+<!-- 05 · Next steps -->
+<section class="slide">
+  <div class="hdr"><span>Direction discovery</span><span class="r"><span>Next steps</span><b>05 / 05</b></span></div>
+  <h2 class="title">Next steps</h2>
+  <div class="tl">
+    <div class="st now"><div class="dot"></div><p class="when">Today</p>
+      <h3>Session 01<br><span>Direction discovery</span></h3>
+      <p>Three moods, one conversation. We leave with a direction, or a clear blend.</p><div class="tags"><span>Three directions</span><span>Website + social</span><span>Your reactions</span></div></div>
+    <div class="st"><div class="dot"></div><p class="when">Next</p>
+      <h3>Session 02<br><span>Identity &amp; logo</span></h3>
+      <p>Logo and name treatment, explored inside the chosen direction.</p><div class="tags"><span>Logo routes</span><span>Name treatment</span><span>First applications</span></div></div>
+    <div class="st"><div class="dot"></div><p class="when">After</p>
+      <h3>Session 03<br><span>System &amp; applications</span></h3>
+      <p>Type, colour and layout rules, rolled out across web, social and the product itself.</p><div class="tags"><span>Type, colour, grid</span><span>Web + social templates</span><span>Product details</span></div></div>
+  </div>
+  <div class="need">
+    <h4>What we leave with today</h4>
+    <ul>
+      <li><span>01</span>Your direction, or a clear blend</li>
+      <li><span>02</span>Three things to keep, anything to lose</li>
+      <li><span>03</span>Who else should weigh in, and when</li>
+    </ul>
+  </div>
+  <div class="ftr"><span>Session 01 · 15 December 2026</span><span>Overview</span></div>
+</section>
+
+</main><script src="assets/deck.js"></script></body></html>
