@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sage Grid · Oat · Direction discovery</title>
+<meta name="claude:search" content="Slide presentation of Sage Grid with warm Oat paper: deep greens, square editorial grid, website and social media mockups for a workplace recovery brand.">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+:root{
+  --pine:#081F0A; --forest:#1D3B1A; --moss:#799172; --sage:#C8CAAC; --mist:#EFF3E9;
+  --rule:rgba(29,59,26,.32); --rule-l:rgba(239,243,233,.28);
+  --stage:#0c1a0d;
+  --glow:radial-gradient(120% 120% at 100% 0%, #EFF3E9 0%, #C8CAAC 13%, #8FA585 30%, #3F5D3A 50%, #1D3B1A 66%, #081F0A 100%);
+  --glow-bl:radial-gradient(120% 120% at 0% 0%, #DCDDC8 0%, #A9BC9C 16%, #5E7A56 38%, #1D3B1A 64%, #081F0A 100%);
+  --glow-c:radial-gradient(90% 80% at 70% 15%, #C8CAAC 0%, #7E9775 22%, #2F4D2B 48%, #102912 74%, #081F0A 100%);
+  --sans:"Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+  --serif:Georgia, "Times New Roman", serif;
+}
+body{ --stage:#0c1a0d; --hud-font:"Neue Montreal", "Helvetica Neue", sans-serif; }
+.slide{ background:var(--sage); color:var(--pine); font-family:var(--sans); font-weight:400; }
+.slide *{ margin:0; padding:0; }
+em, .it{ font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+.a{ position:absolute; }
+.cover{ width:100%; height:100%; object-fit:cover; }
+.dark{ color:var(--mist); }
+
+/* presentation chrome */
+.hdr{ position:absolute; left:88px; right:88px; top:40px; display:flex; justify-content:space-between; align-items:baseline;
+  font:500 18px/1 var(--sans); letter-spacing:.005em; z-index:20; }
+.hdr .r{ display:flex; gap:44px; }
+.hdr .r span:first-child{ opacity:.62; font-weight:400; }
+.ttl{ position:absolute; left:88px; top:100px; font:400 64px/1 var(--sans); letter-spacing:-.032em; }
+.ttl em{ letter-spacing:-.02em; }
+.note{ position:absolute; right:88px; top:112px; width:640px; font:400 20px/1.4 var(--sans); color:var(--forest); padding-left:22px; border-left:1px solid var(--rule); }
+.note b{ font-weight:500; display:block; font-size:20px; letter-spacing:-.005em; margin-bottom:4px; color:var(--pine); }
+.lbl{ font:500 18px/1.1 var(--sans); letter-spacing:-.005em; }
+.cap{ font:400 18px/1.35 var(--sans); color:var(--forest); }
+
+/* buttons */
+.btn{ display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 24px; background:var(--pine); color:var(--mist); font:500 17px/1 var(--sans); letter-spacing:-.005em; white-space:nowrap; }
+.btn.lt{ background:var(--mist); color:var(--pine); }
+.btn.ol{ background:transparent; border:1px solid currentColor; }
+.btn svg{ width:18px; height:18px; }
+
+/* icons */
+svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+/* browser */
+.browser{ position:absolute; background:var(--sage); box-shadow:0 0 0 1px rgba(29,59,26,.45); overflow:hidden; }
+.bbar{ height:46px; background:var(--mist); display:flex; align-items:center; padding:0 20px; gap:7px; border-bottom:1px solid rgba(29,59,26,.45); position:relative; }
+.bbar i{ width:9px; height:9px; background:var(--forest); display:block; }
+.bbar i:nth-child(2){ background:var(--moss); }
+.bbar i:nth-child(3){ background:#B5C4A8; }
+.bbar .url{ position:absolute; left:50%; top:9px; transform:translateX(-50%); width:440px; height:28px; background:var(--sage); border-radius:0; display:flex; align-items:center; justify-content:center; gap:8px; font:400 14px/1 var(--sans); letter-spacing:-.005em; color:var(--forest); }
+.bbar .url svg{ width:12px; height:12px; }
+
+/* web page parts */
+.wnav{ height:80px; display:flex; align-items:center; padding:0 32px; border-bottom:1px solid var(--rule); background:var(--sage); color:var(--pine); }
+.wnav .menu{ display:flex; gap:38px; margin-left:auto; margin-right:36px; font:500 16px/1 var(--sans); }
+.wnav .btn{ height:44px; font-size:15px; padding:0 20px; }
+
+/* phones */
+.phone{ position:absolute; width:390px; height:844px; border-radius:46px; background:var(--pine); padding:11px; transform-origin:0 0;
+  box-shadow:0 40px 80px -44px rgba(8,31,10,.6), inset 0 0 0 1.5px var(--forest); }
+.scr{ position:relative; width:368px; height:822px; border-radius:35px; overflow:hidden; background:var(--sage); color:var(--pine); }
+.island{ position:absolute; top:11px; left:50%; width:122px; height:35px; margin-left:-61px; background:var(--pine); border-radius:20px; z-index:9; }
+.sb{ position:relative; z-index:8; height:54px; display:flex; justify-content:space-between; align-items:center; padding:8px 30px 0 40px; font:500 16px/1 var(--sans); letter-spacing:-.01em; }
+.sb .ic{ display:flex; gap:6px; align-items:center; }
+.sb svg{ height:12px; width:auto; fill:currentColor; }
+.homebar{ position:absolute; bottom:8px; left:50%; width:134px; height:5px; margin-left:-67px; border-radius:3px; background:currentColor; opacity:.85; z-index:9; }
+
+/* social bits */
+.ig{ position:absolute; background:var(--mist); color:var(--pine); font-family:var(--sans); box-shadow:0 0 0 1px var(--rule); }
+.ighd{ height:54px; display:flex; align-items:center; gap:10px; padding:0 14px; font:500 15px/1 var(--sans); }
+.ighd .dots{ margin-left:auto; }
+.igact{ height:46px; display:flex; align-items:center; gap:16px; padding:0 14px; }
+.igact .sv{ margin-left:auto; }
+.igcap{ padding:0 14px; font:400 14px/1.35 var(--sans); }
+.igcap b{ font-weight:500; }
+.tile{ position:absolute; overflow:hidden; }
+.hair{ border-top:1px solid var(--rule); }
+.hair-l{ border-top:1px solid var(--rule-l); }
+/* logo placeholder, Sage Grid idiom: square tinted block */
+.slide .logo-ph{ border-radius:0; padding:0 .8em; }
+.slide .logo-ph::before{ font-size:.42em; letter-spacing:-.005em; }
+</style>
+</head>
+<body data-back="overview.html#3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.5 1.1 4.7 2.8 1.2-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-menu2" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M3.5 8.5h17M8 3.5l3 5M13.5 3.5l3 5M10.5 11.5v5l4-2.5z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-3 3-4.2 5.5-4.2s4.5 1.2 5.5 4.2"/></symbol>
+  <symbol id="i-like" viewBox="0 0 24 24"><path d="M7 10v10H3.5V10zM7 10l4-7c1.6 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 17.8 20H7"/></symbol>
+  <symbol id="i-repost" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5h4"/></symbol>
+  <symbol id="i-dot3" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="s-signal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6"/><rect x="10" y="3" width="3" height="9" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></symbol>
+  <symbol id="s-wifi" viewBox="0 0 16 12"><path d="M8 11.6l2.3-2.4a3.3 3.3 0 0 0-4.6 0zM3.8 7.2a6 6 0 0 1 8.4 0l1.5-1.6a8.2 8.2 0 0 0-11.4 0zM0.6 4a10.6 10.6 0 0 1 14.8 0L16 3.4l-1.4-1.5a12.8 12.8 0 0 0-13.2 0L0 3.4z"/></symbol>
+  <symbol id="s-batt" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="1.8"/><rect x="24.8" y="4" width="1.8" height="4" rx=".8" opacity=".45"/></symbol>
+</svg>
+
+<main class="deck">
+
+<!-- ============ 01 COVER ============ -->
+<section class="slide" style="background:var(--pine)">
+  <div class="a" style="left:0;top:0;width:1044px;height:1080px;background:radial-gradient(110% 90% at 62% 12%, #EFF3E9 0%, #C8CAAC 12%, #8FA585 28%, #3F5D3A 48%, #1D3B1A 66%, #081F0A 100%)"></div>
+  <div class="a" style="left:1056px;top:0;width:864px;height:1080px;"><img class="cover" src="assets/img/sg-glass-profile.jpg" alt=""></div>
+  <div class="hdr"><span class="dark">Direction discovery</span><span class="r" style="color:var(--pine)"><span>Session 01</span><span>01 / 13</span></span></div>
+
+  <h1 class="a dark" style="left:80px;top:236px;font:400 250px/.98 var(--sans);letter-spacing:-.045em;">Sage<br><em style="letter-spacing:-.03em;margin-left:6px">Grid</em></h1>
+  <p class="a dark" style="left:88px;top:772px;width:760px;font:400 34px/1.22 var(--sans);letter-spacing:-.018em;">Calm authority. Deep evergreen, sharp edges and an editorial grid: <em>rest, taken seriously.</em></p>
+
+  <div class="a dark" style="left:88px;right:900px;top:940px;border-top:1px solid var(--rule-l);padding-top:22px;display:flex;justify-content:space-between;font:400 18px/1.35 var(--sans);">
+    <span>Direction discovery · Session 01 · 15 December 2026</span>
+  </div>
+  <p class="a dark" style="left:88px;top:994px;font:400 16px/1.35 var(--sans);opacity:.62">Mood, not final identity. Logo and name treatment come later.</p>
+</section>
+
+<!-- ============ 02 THE FEELING ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>The feeling</span><span>02 / 13</span></span></div>
+  <h2 class="ttl">The feeling</h2>
+
+  <div class="tile dark" style="left:88px;top:226px;width:1000px;height:774px;background:var(--forest)">
+    <p class="a lbl" style="left:56px;top:52px;opacity:.6">Essence</p>
+    <p class="a" style="left:56px;top:104px;width:880px;font:400 76px/1.02 var(--sans);letter-spacing:-.034em;">Rest that looks like it belongs in a well-run office. <em>Quiet, assured, grown-up.</em></p>
+    <p class="a" style="left:56px;top:388px;width:600px;font:400 22px/1.45 var(--sans);opacity:.72">Deep evergreen fields, an editorial grid and honest photography. Less spa, more <em>reading room.</em></p>
+    <div class="a" style="left:56px;right:56px;bottom:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <div class="hair-l" style="padding-top:20px"><span class="lbl" style="opacity:.55">01</span><p style="font:400 44px/1 var(--sans);letter-spacing:-.03em;margin-top:18px">Grounded</p></div>
+      <div class="hair-l" style="padding-top:20px"><span class="lbl" style="opacity:.55">02</span><p style="font:400 44px/1 var(--sans);letter-spacing:-.03em;margin-top:18px"><em>Editorial</em></p></div>
+      <div class="hair-l" style="padding-top:20px"><span class="lbl" style="opacity:.55">03</span><p style="font:400 44px/1 var(--sans);letter-spacing:-.03em;margin-top:18px">Composed</p></div>
+    </div>
+  </div>
+
+  <div class="tile" style="left:1100px;top:226px;width:732px;height:404px;"><img class="cover" src="assets/img/sg-leaf-dark.jpg" alt="" style="object-position:40% 45%"></div>
+
+  <div class="a" style="left:1156px;top:672px;width:676px;display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+    <div>
+      <p class="lbl" style="margin-bottom:18px">Feels like</p>
+      <ul style="list-style:none;font:400 24px/1.25 var(--sans);letter-spacing:-.012em">
+        <li class="hair" style="padding:21px 0">A members’ library at 3pm</li>
+        <li class="hair" style="padding:21px 0">A well-made print magazine</li>
+        <li class="hair" style="padding:21px 0">Oak, linen, <em>deep shade</em></li>
+        <li class="hair" style="padding:21px 0;border-bottom:1px solid var(--rule)">A doctor you trust</li>
+      </ul>
+    </div>
+    <div>
+      <p class="lbl" style="margin-bottom:18px;color:var(--forest)">Doesn’t feel like</p>
+      <ul style="list-style:none;font:400 24px/1.25 var(--sans);letter-spacing:-.012em;color:rgba(29,59,26,.72)">
+        <li class="hair" style="padding:21px 0">A gym or a bootcamp</li>
+        <li class="hair" style="padding:21px 0">Spa clichés: candles, lotus</li>
+        <li class="hair" style="padding:21px 0">A bright tech start-up</li>
+        <li class="hair" style="padding:21px 0;border-bottom:1px solid var(--rule)">Clinical, hospital white</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 MOODBOARD ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Moodboard</span><span>03 / 13</span></span></div>
+  <h2 class="ttl">Moodboard</h2>
+  <p class="note"><b>What to notice</b>One strict grid, 12px gutters, no rounded corners. Dark botanical crops and B&amp;W portraits sit beside flat green fields.</p>
+
+  <!-- col 1 -->
+  <div class="tile" style="left:88px;top:226px;width:412px;height:774px;"><img class="cover" src="assets/img/sg-glass-profile.jpg" alt="" style="object-position:72% 50%"></div>
+  <!-- row A -->
+  <div class="tile dark" style="left:512px;top:226px;width:640px;height:381px;background:var(--glow)">
+    <p class="a" style="left:40px;bottom:36px;width:520px;font:400 54px/1.02 var(--sans);letter-spacing:-.03em;">Breathe out <em>between meetings.</em></p>
+  </div>
+  <div class="tile" style="left:1164px;top:226px;width:412px;height:381px;"><img class="cover" src="assets/img/sg-eyes-fern.jpg" alt="" style="object-position:50% 58%"></div>
+  <div class="tile" style="left:1588px;top:226px;width:244px;height:381px;"><img class="cover" src="assets/img/sg-agave.jpg" alt="" style="object-position:48% 50%"></div>
+  <!-- row B -->
+  <div class="tile dark" style="left:512px;top:619px;width:412px;height:381px;background:var(--forest)">
+    <span class="a logo-ph" style="left:40px;top:40px;font-size:30px;"></span>
+    <p class="a" style="left:40px;top:192px;font:400 50px/1 var(--sans);letter-spacing:-.03em;">Recovery<br><em>lounger</em></p>
+    <div class="a hair-l" style="left:40px;right:40px;bottom:40px;padding-top:16px;display:flex;justify-content:space-between;font:400 16px/1 var(--sans);opacity:.8"><span>Zero-gravity</span><span>Recline · Breathe · Return</span></div>
+  </div>
+  <div class="tile" style="left:936px;top:619px;width:640px;height:381px;"><img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:62% 40%"></div>
+  <div class="tile" style="left:1588px;top:619px;width:244px;height:381px;"><img class="cover" src="assets/img/sg-palm-texture.jpg" alt=""></div>
+  <p class="a cap" style="left:88px;top:1022px;opacity:.7">Product cards, portraiture, botanicals and the lounger in an office, all on one grid.</p>
+</section>
+
+<!-- ============ 04 VISUAL LANGUAGE ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Visual language</span><span>04 / 13</span></span></div>
+  <h2 class="ttl">Visual language</h2>
+  <p class="note"><b>What to notice</b>A tight palette of five greens, one grotesk with a serif italic accent, and four rules that keep everything composed.</p>
+
+  <!-- palette -->
+  <div class="a" style="left:88px;top:226px;width:860px;">
+    <p class="lbl hair" style="padding-top:16px">Colour palette</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);margin-top:24px;height:230px;">
+      <div style="background:#081F0A"></div><div style="background:#1D3B1A"></div><div style="background:#799172"></div><div style="background:#C8CAAC;box-shadow:inset 0 0 0 1px var(--rule)"></div><div style="background:#EFF3E9"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px;font:400 20px/1.35 var(--sans)">
+      <div>Pine<br><span style="opacity:.6;font-size:16px">#081F0A</span></div><div>Forest<br><span style="opacity:.6;font-size:16px">#1D3B1A</span></div><div>Moss<br><span style="opacity:.6;font-size:16px">#799172</span></div><div>Oat<br><span style="opacity:.6;font-size:16px">#C8CAAC · paper</span></div><div>Mist<br><span style="opacity:.6;font-size:16px">#EFF3E9</span></div>
+    </div>
+  </div>
+  <!-- type -->
+  <div class="a" style="left:1000px;top:226px;width:832px;">
+    <p class="lbl hair" style="padding-top:16px">Typography</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:12px;">
+      <div style="padding-right:24px;border-right:1px solid var(--rule)">
+        <p style="font:500 150px/1 var(--sans);letter-spacing:-.05em;">Aa</p>
+        <p style="font:500 22px/1.3 var(--sans);margin-top:8px">Neue Montreal</p>
+        <p style="font:400 17px/1.3 var(--sans);opacity:.65">Regular / Medium · headlines &amp; UI</p>
+      </div>
+      <div style="padding-left:32px">
+        <p style="font:italic 400 150px/1 var(--serif);letter-spacing:-.02em;">Aa</p>
+        <p style="font:italic 400 22px/1.3 var(--serif);margin-top:8px">Georgia Italic</p>
+        <p style="font:400 17px/1.3 var(--sans);opacity:.65">Emotional phrases, mid-sentence</p>
+      </div>
+    </div>
+    <p class="hair" style="margin-top:26px;padding-top:18px;font:400 40px/1 var(--sans);letter-spacing:-.03em;white-space:nowrap">Ten quiet minutes, <em>well spent.</em></p>
+  </div>
+  <!-- rules -->
+  <div class="a" style="left:88px;top:640px;width:1744px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:360px;">
+    <div style="background:var(--mist);position:relative;">
+      <div class="a" style="left:28px;top:28px;right:28px;height:200px;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;">
+        <div style="background:var(--forest);grid-row:span 2"></div><div style="background:var(--moss)"></div><div style="background:var(--sage)"></div><div style="background:var(--sage)"></div><div style="background:var(--pine)"></div>
+      </div>
+      <p class="a" style="left:28px;bottom:28px;right:28px;font:400 20px/1.3 var(--sans)"><span style="font-weight:500">Square corners, 12px gutters.</span><br><span style="opacity:.65">Every block snaps to one modular grid.</span></p>
+    </div>
+    <div style="background:var(--mist);position:relative;">
+      <div class="a" style="left:28px;top:28px;right:28px;height:200px;display:flex;flex-direction:column;">
+        <p style="font:400 40px/1.02 var(--sans);letter-spacing:-.028em">Zero-gravity rest<br>in the middle of<br><em>a working day.</em></p>
+        <div class="hair" style="margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;font:500 16px/1 var(--sans);letter-spacing:-.005em"><span>Sans</span><span>+ <em style="font-size:17px">serif italic</em></span></div>
+      </div>
+      <p class="a" style="left:28px;bottom:28px;right:28px;font:400 20px/1.3 var(--sans)"><span style="font-weight:500">Italics carry the feeling.</span><br><span style="opacity:.65">Never more than one phrase per line.</span></p>
+    </div>
+    <div style="background:var(--mist);position:relative;">
+      <div class="a" style="left:28px;top:28px;right:28px;height:200px;background:var(--glow)"></div>
+      <p class="a" style="left:28px;bottom:28px;right:28px;font:400 20px/1.3 var(--sans)"><span style="font-weight:500">One gradient: Pine into Oat.</span><br><span style="opacity:.65">A soft radial glow, like light in shade.</span></p>
+    </div>
+    <div style="background:var(--mist);position:relative;">
+      <div class="a" style="left:28px;top:28px;right:28px;height:200px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+        <img class="cover" src="assets/img/sg-portrait-bw.jpg" alt=""><img class="cover" src="assets/img/sg-agave.jpg" alt=""><img class="cover" src="assets/img/sg-palm-texture.jpg" alt="">
+      </div>
+      <p class="a" style="left:28px;bottom:28px;right:28px;font:400 20px/1.3 var(--sans)"><span style="font-weight:500">Dark, close, honest imagery.</span><br><span style="opacity:.65">Evergreen grade, tight crops, B&amp;W people.</span></p>
+    </div>
+  </div>
+  <p class="a cap" style="left:88px;top:1022px;opacity:.7">No logo shown. The mark is explored in the next session.</p>
+</section>
+
+<!-- ============ 05 WHY THESE COLOURS ============ -->
+<section class="slide">
+  <style>
+    .wc{ position:absolute; left:88px; top:226px; width:1744px; height:774px; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .wc > div{ position:relative; display:flex; flex-direction:column; padding:34px 32px 32px; }
+    .wc .nm{ font:400 52px/1 var(--sans); letter-spacing:-.032em; margin-top:18px; }
+    .wc .hx{ font:400 18px/1 var(--sans); opacity:.7; margin-top:12px; }
+    .wc .bt{ margin-top:auto; }
+    .wc .row{ border-top:1px solid var(--rule-l); padding-top:14px; margin-top:18px; }
+    .wc .row:first-child{ margin-top:0; }
+    .wc .k{ font:500 15px/1 var(--sans); letter-spacing:-.005em; opacity:.62; margin-bottom:9px; }
+    .wc .rl{ font:400 18px/1.35 var(--sans); min-height:2.7em; }
+    .wc .fl{ font:italic 400 25px/1.15 var(--serif); letter-spacing:-.01em; min-height:2.3em; }
+    .wc .wy{ font:400 17px/1.42 var(--sans); min-height:7.1em; }
+    .wc .lt .row{ border-top-color:var(--rule); }
+    .wc .md .row{ border-top-color:rgba(8,31,10,.28); }
+  </style>
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Why these colours</span><span>05 / 13</span></span></div>
+  <h2 class="ttl">Why these <em>colours</em></h2>
+  <p class="note" style="width:860px"><b>Greens from deep shade to daylight, on warm oat paper.</b>The greens keep the brand disciplined and editorial. The oat ground warms it up. Dark to light mirrors the product: from tension to rest.</p>
+
+  <div class="wc">
+    <div class="dark" style="background:var(--pine)">
+      <span class="lbl" style="opacity:.55">01</span>
+      <p class="nm">Pine</p><p class="hx">#081F0A</p>
+      <div class="bt">
+        <div class="row"><p class="k">Role</p><p class="rl">Type and the darkest blocks.</p></div>
+        <div class="row"><p class="k">Feeling</p><p class="fl">Depth, quiet authority.</p></div>
+        <div class="row"><p class="k">Why we chose it</p><p class="wy">It carries the seriousness of a trusted health and engineering product, without the coldness of pure black. Buyers read it as established and premium.</p></div>
+      </div>
+    </div>
+    <div class="dark" style="background:var(--forest)">
+      <span class="lbl" style="opacity:.55">02</span>
+      <p class="nm">Forest</p><p class="hx">#1D3B1A</p>
+      <div class="bt">
+        <div class="row"><p class="k">Role</p><p class="rl">The main brand field and hero blocks.</p></div>
+        <div class="row"><p class="k">Feeling</p><p class="fl">Grounded, restorative, shade under trees.</p></div>
+        <div class="row"><p class="k">Why we chose it</p><p class="wy">Green is the colour the eye rests on most easily. A deep, muted forest says recovery without spa clichés, and holds light type with strong contrast.</p></div>
+      </div>
+    </div>
+    <div class="md" style="background:var(--moss);color:var(--pine)">
+      <span class="lbl" style="opacity:.6">03</span>
+      <p class="nm">Moss</p><p class="hx">#799172</p>
+      <div class="bt">
+        <div class="row"><p class="k">Role</p><p class="rl">Accents, details and states.</p></div>
+        <div class="row"><p class="k">Feeling</p><p class="fl">Alive, natural, softening.</p></div>
+        <div class="row"><p class="k">Why we chose it</p><p class="wy">It bridges dark and light, so the palette reads as one natural gradient rather than hard contrast.</p></div>
+      </div>
+    </div>
+    <div class="lt" style="background:var(--sage);box-shadow:inset 0 0 0 1px var(--rule)">
+      <span class="lbl" style="opacity:.55">04</span>
+      <p class="nm">Oat</p><p class="hx">#C8CAAC</p>
+      <div class="bt">
+        <div class="row"><p class="k">Role</p><p class="rl">The paper: page backgrounds.</p></div>
+        <div class="row"><p class="k">Feeling</p><p class="fl">Warm, natural, quiet.</p></div>
+        <div class="row"><p class="k">Why we chose it</p><p class="wy">It replaces clinical office white with a warm, natural ground, like linen or raw paper. Every page feels softer and more human.</p></div>
+      </div>
+    </div>
+    <div class="lt" style="background:var(--mist)">
+      <span class="lbl" style="opacity:.55">05</span>
+      <p class="nm">Mist</p><p class="hx">#EFF3E9</p>
+      <div class="bt">
+        <div class="row"><p class="k">Role</p><p class="rl">Cards and UI surfaces.</p></div>
+        <div class="row"><p class="k">Feeling</p><p class="fl">Daylight, breath, clarity.</p></div>
+        <div class="row"><p class="k">Why we chose it</p><p class="wy">A clean working surface for interfaces and longer text. It keeps legibility high while staying inside the green family.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="a cap" style="left:88px;top:1022px;opacity:.7">Left to right, deep shade to daylight. Oat and Mist carry most pages, Forest and Pine the statements, Moss the details.</p>
+</section>
+
+<!-- ============ 06 WEBSITE HOMEPAGE ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Website · Homepage</span><span>06 / 13</span></span></div>
+  <h2 class="ttl">Website <em>homepage</em></h2>
+  <p class="note"><b>What to notice</b>Deep green field + editorial serif italics = calm authority. A product page built from the same square tiles as the moodboard.</p>
+
+  <div class="browser" style="left:88px;top:226px;width:1744px;height:774px;">
+    <div class="bbar"><i></i><i></i><i></i><div class="url"><svg class="i"><use href="#i-lock"/></svg>brandname.com</div></div>
+    <div class="wnav">
+      <span class="logo-ph" style="font-size:34px"></span>
+      <nav class="menu"><span>Loungers</span><span>For workplaces</span><span>How it works</span><span>Journal</span></nav>
+      <span class="btn">Request a demo<svg class="i"><use href="#i-arrow"/></svg></span>
+    </div>
+    <div style="background:var(--sage);padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;height:560px;">
+      <div class="dark" style="background:var(--forest);position:relative;">
+        <p class="a lbl" style="left:52px;top:48px;opacity:.6">The recovery lounger</p>
+        <h3 class="a" style="left:52px;top:88px;font:400 76px/.98 var(--sans);letter-spacing:-.035em;">Zero-gravity rest<br>in the middle of<br><em>a working day.</em></h3>
+        <p class="a" style="left:52px;top:340px;width:640px;font:400 19px/1.45 var(--sans);opacity:.82">A recovery lounger made for the office. Ten-minute guided programs, a quiet motor, and a footprint that fits a corner of your floor.</p>
+        <div class="a" style="left:52px;bottom:48px;display:flex;gap:12px;"><span class="btn lt">Explore the lounger<svg class="i"><use href="#i-arrow"/></svg></span><span class="btn ol" style="color:var(--mist)">See it in your office</span></div>
+      </div>
+      <div style="position:relative;overflow:hidden;">
+        <img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:66% 50%">
+        <div class="a" style="left:24px;bottom:24px;width:300px;background:var(--mist);padding:20px 22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font:500 15px/1 var(--sans);letter-spacing:-.005em;"><span>Upholstery</span><span style="display:flex;gap:5px"><i style="width:14px;height:14px;background:var(--moss);display:block;box-shadow:0 0 0 1px var(--mist),0 0 0 2px var(--pine)"></i><i style="width:14px;height:14px;background:var(--sage);display:block;box-shadow:inset 0 0 0 1px var(--rule)"></i><i style="width:14px;height:14px;background:var(--forest);display:block"></i></span></div>
+          <p style="font:400 26px/1.1 var(--sans);letter-spacing:-.02em;margin-top:16px">The lounger, <em>in Moss</em></p>
+          <p class="hair" style="margin-top:14px;padding-top:12px;font:400 14px/1 var(--sans);opacity:.7">Zero-gravity recline · Three programs</p>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--sage);display:grid;grid-template-columns:repeat(4,1fr);padding:0 32px 0;">
+      <div style="padding:14px 28px 0 0;border-top:1px solid var(--rule);margin-right:12px"><span class="lbl" style="opacity:.6">01</span><p style="font:400 26px/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px">Recovery loungers</p></div>
+      <div style="padding:14px 28px 0 0;border-top:1px solid var(--rule);margin-right:12px"><span class="lbl" style="opacity:.6">02</span><p style="font:400 26px/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px">Focus pods</p></div>
+      <div style="padding:14px 28px 0 0;border-top:1px solid var(--rule);margin-right:12px"><span class="lbl" style="opacity:.6">03</span><p style="font:400 26px/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px">Hydration stations</p></div>
+      <div style="padding:14px 28px 0 0;border-top:1px solid var(--rule)"><span class="lbl" style="opacity:.6">04</span><p style="font:400 26px/1.1 var(--sans);letter-spacing:-.02em;margin-top:6px"><em>Quiet by design</em></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 WEBSITE SCROLL ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Website · Scroll</span><span>07 / 13</span></span></div>
+  <h2 class="ttl">The page <em>continues</em></h2>
+  <p class="note"><b>What to notice</b>The rhythm: hairline sections on oat paper, broken by full-bleed green blocks. Calm, ordered, like turning magazine pages.</p>
+
+  <!-- strip labels -->
+  <p class="a lbl" style="left:88px;top:222px;"><span style="opacity:.55">01</span>&nbsp;&nbsp;How it works · The range</p>
+  <p class="a lbl" style="left:690px;top:222px;"><span style="opacity:.55">02</span>&nbsp;&nbsp;Voices · Journal</p>
+  <p class="a lbl" style="left:1292px;top:222px;"><span style="opacity:.55">03</span>&nbsp;&nbsp;For workplaces · Footer</p>
+
+  <!-- strip 1 -->
+  <div class="tile" style="left:88px;top:252px;width:540px;height:748px;box-shadow:0 0 0 1px var(--rule);background:var(--sage)">
+    <div style="width:1200px;transform:scale(.45);transform-origin:0 0;">
+      <div style="padding:64px 80px 52px;">
+        <p class="lbl" style="font-size:32px;opacity:.6">How it works</p>
+        <h3 style="font:400 92px/1 var(--sans);letter-spacing:-.035em;margin-top:30px">Three steps to<br><em>a quieter afternoon.</em></h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:72px;">
+          <div class="hair" style="padding-top:26px"><p style="font:italic 400 80px/1 var(--serif)">01</p><p style="font:500 38px/1.15 var(--sans);margin-top:26px">Lie back</p><p style="font:400 30px/1.35 var(--sans);opacity:.72;margin-top:12px">Feet rise, the spine unloads.</p></div>
+          <div class="hair" style="padding-top:26px"><p style="font:italic 400 80px/1 var(--serif)">02</p><p style="font:500 38px/1.15 var(--sans);margin-top:26px">Let it run</p><p style="font:400 30px/1.35 var(--sans);opacity:.72;margin-top:12px">One guided ten-minute program.</p></div>
+          <div class="hair" style="padding-top:26px"><p style="font:italic 400 80px/1 var(--serif)">03</p><p style="font:500 38px/1.15 var(--sans);margin-top:26px">Come back</p><p style="font:400 30px/1.35 var(--sans);opacity:.72;margin-top:12px">It eases you upright, clear-headed.</p></div>
+        </div>
+      </div>
+      <div style="padding:0 12px;">
+        <div class="hair" style="display:flex;justify-content:space-between;align-items:baseline;padding:40px 68px 40px;"><h3 style="font:400 76px/1 var(--sans);letter-spacing:-.035em">The <em>range</em></h3><span style="font:500 30px/1 var(--sans)">All products →</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 68px;">
+          <div><div style="height:560px"><img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:58% 50%"></div><p style="font:500 34px/1 var(--sans);margin-top:24px">Recovery lounger</p><p style="font:400 28px/1.3 var(--sans);opacity:.68;margin-top:10px">Zero-gravity recline</p></div>
+          <div><div style="height:560px"><img class="cover" src="assets/img/sg-agave.jpg" alt=""></div><p style="font:500 34px/1 var(--sans);margin-top:24px">Focus pod</p><p style="font:400 28px/1.3 var(--sans);opacity:.68;margin-top:10px">Coming soon<br>A quieter place to think</p></div>
+          <div><div style="height:560px;position:relative;overflow:hidden"><img src="assets/img/sg-room.jpg" alt="" style="position:absolute;height:1272px;width:2700px;max-width:none;left:-1985px;top:-330px"></div><p style="font:500 34px/1 var(--sans);margin-top:24px">Hydration station</p><p style="font:400 28px/1.3 var(--sans);opacity:.68;margin-top:10px">Still, sparkling, infused</p></div>
+        </div>
+        <div class="hair" style="margin:36px 68px 0;padding-top:26px;display:flex;justify-content:space-between;font:400 30px/1 var(--sans)"><span>Made for open offices</span><span style="opacity:.6">Finishes in Moss, Oat or Forest</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- strip 2 -->
+  <div class="tile" style="left:690px;top:252px;width:540px;height:748px;box-shadow:0 0 0 1px var(--rule);background:var(--sage)">
+    <div style="width:1200px;transform:scale(.45);transform-origin:0 0;">
+      <div class="dark" style="background:var(--forest);height:820px;position:relative;margin:12px;">
+        <p class="a lbl" style="left:72px;top:72px;font-size:32px;opacity:.65">From a client office</p>
+        <p class="a" style="left:72px;top:190px;width:980px;font:italic 400 96px/1.08 var(--serif);letter-spacing:-.02em;">“The ten minutes I didn’t know my afternoon needed.”</p>
+        <div class="a hair-l" style="left:72px;right:72px;bottom:72px;padding-top:26px;display:flex;justify-content:space-between;font:400 30px/1 var(--sans)"><span>Product designer, client team</span><span style="opacity:.6">01 / 05</span></div>
+      </div>
+      <div style="padding:60px 80px 0;display:flex;justify-content:space-between;align-items:baseline;"><h3 style="font:400 76px/1 var(--sans);letter-spacing:-.035em">Journal</h3><span style="font:500 30px/1 var(--sans)">All stories →</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:44px 80px 0;">
+        <div><div style="height:420px"><img class="cover" src="assets/img/sg-portrait-bw.jpg" alt=""></div><p class="lbl" style="font-size:26px;margin-top:24px;opacity:.6">Rest</p><p style="font:400 38px/1.12 var(--sans);letter-spacing:-.02em;margin-top:12px">Why ten minutes<br>is <em>enough</em></p></div>
+        <div><div style="height:420px"><img class="cover" src="assets/img/sg-leaf-dark.jpg" alt=""></div><p class="lbl" style="font-size:26px;margin-top:24px;opacity:.6">Light</p><p style="font:400 38px/1.12 var(--sans);letter-spacing:-.02em;margin-top:12px">Shade, and the<br><em>afternoon dip</em></p></div>
+        <div><div style="height:420px"><img class="cover" src="assets/img/sg-motion-portrait.jpg" alt="" style="object-position:75% 50%"></div><p class="lbl" style="font-size:26px;margin-top:24px;opacity:.6">Teams</p><p style="font:400 38px/1.12 var(--sans);letter-spacing:-.02em;margin-top:12px">Notes from<br><em>a quiet floor</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- strip 3 -->
+  <div class="tile" style="left:1292px;top:252px;width:540px;height:748px;box-shadow:0 0 0 1px var(--rule);background:var(--sage)">
+    <div style="width:1200px;transform:scale(.45);transform-origin:0 0;">
+      <div class="dark" style="margin:12px;height:640px;background:var(--glow);position:relative;">
+        <p class="a lbl" style="left:72px;top:72px;font-size:32px;opacity:.75">For workplaces</p>
+        <h3 class="a" style="left:72px;bottom:200px;font:400 108px/.98 var(--sans);letter-spacing:-.04em;">Bring rest to<br><em>your floor.</em></h3>
+        <div class="a" style="left:72px;bottom:72px;display:flex;gap:16px;"><span class="btn lt" style="height:80px;font-size:30px;padding:0 38px">Talk to us <svg class="i" style="width:28px;height:28px"><use href="#i-arrow"/></svg></span><span class="btn ol" style="height:80px;font-size:30px;padding:0 38px;color:var(--mist)">Request a demo</span></div>
+      </div>
+      <div style="padding:24px 80px 44px;">
+        <div class="hair" style="padding:30px 0;display:flex;justify-content:space-between;font:400 34px/1 var(--sans)"><span>How much floor space does it need?</span><span>+</span></div>
+        <div class="hair" style="padding:30px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;font:400 34px/1 var(--sans)"><span>Can we start with one lounger?</span><span>+</span></div>
+      </div>
+      <div class="dark" style="background:var(--pine);margin:0 12px 12px;padding:64px 68px 56px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <span class="logo-ph" style="font-size:60px"></span>
+          <div style="display:grid;grid-template-columns:236px 160px 180px;gap:28px;font:400 30px/1.8 var(--sans);">
+            <div><p class="lbl" style="font-size:28px;opacity:.55;margin-bottom:12px">Explore</p>Loungers<br>For workplaces<br>How it works</div>
+            <div><p class="lbl" style="font-size:28px;opacity:.55;margin-bottom:12px">Read</p>Journal<br>Guides<br>Press</div>
+            <div><p class="lbl" style="font-size:28px;opacity:.55;margin-bottom:12px">Follow</p>Instagram<br>LinkedIn<br>Newsletter</div>
+          </div>
+        </div>
+        <p style="font:400 96px/1 var(--sans);letter-spacing:-.04em;margin-top:70px">Rest is part of<br><em>the work.</em></p>
+        <div class="hair-l" style="margin-top:56px;padding-top:24px;display:flex;justify-content:space-between;font:400 28px/1 var(--sans);opacity:.65"><span>© brandname</span><span>brandname.com</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 PRODUCT MOMENT ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Website · Product moment</span><span>08 / 13</span></span></div>
+  <h2 class="ttl">The <em>lounger</em></h2>
+  <p class="note"><b>What to notice</b>Even the product page feels editorial: square swatches, hairline specs, one Pine action. The photograph does the selling.</p>
+
+  <div class="tile" style="left:88px;top:226px;width:1092px;height:774px;">
+    <img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:58% 50%">
+    <!-- configurator card -->
+    <div class="a" style="left:28px;top:28px;width:500px;bottom:28px;background:var(--mist);padding:34px 36px;">
+      <div style="display:flex;justify-content:space-between;" class="lbl"><span style="opacity:.6">Configure</span><span>Recovery lounger</span></div>
+      <p style="font:400 44px/1 var(--sans);letter-spacing:-.03em;margin-top:24px">The lounger, <em>in Moss</em></p>
+      <p style="font:400 16px/1.3 var(--sans);opacity:.65;margin-top:10px">Zero-gravity recline · Quiet motor · Three programs</p>
+
+      <p class="lbl" style="margin-top:26px;font-size:15px;opacity:.6">Model</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font:400 14px/1.3 var(--sans);">
+        <div style="background:var(--pine);color:var(--mist);padding:13px 16px"><b style="display:block;font:500 18px/1.2 var(--sans)">Original</b><span style="opacity:.7">Full length recline</span></div>
+        <div style="box-shadow:inset 0 0 0 1px var(--rule);padding:13px 16px"><b style="display:block;font:500 18px/1.2 var(--sans)">Compact</b><span style="opacity:.6">For smaller corners</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;">
+        <div>
+          <p class="lbl" style="font-size:15px;display:flex;gap:8px"><span style="opacity:.6">Upholstery</span><span>Moss</span></p>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <i style="width:40px;height:40px;background:var(--moss);display:block;box-shadow:0 0 0 2px var(--mist),0 0 0 3px var(--pine)"></i>
+            <i style="width:40px;height:40px;background:var(--sage);display:block;box-shadow:inset 0 0 0 1px var(--rule)"></i>
+            <i style="width:40px;height:40px;background:var(--forest);display:block"></i>
+            <i style="width:40px;height:40px;background:var(--pine);display:block"></i>
+          </div>
+        </div>
+        <div>
+          <p class="lbl" style="font-size:15px;display:flex;gap:8px"><span style="opacity:.6">Shell</span><span>Mist</span></p>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <i style="width:40px;height:40px;background:var(--mist);display:block;box-shadow:0 0 0 2px var(--mist),0 0 0 3px var(--pine),inset 0 0 0 1px var(--rule)"></i>
+            <i style="width:40px;height:40px;background:var(--pine);display:block"></i>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;font:400 16px/1.3 var(--sans);">
+        <div class="hair" style="display:flex;justify-content:space-between;padding:12px 0"><span style="opacity:.6">Footprint</span><span>An armchair, reclined</span></div>
+        <div class="hair" style="display:flex;justify-content:space-between;padding:12px 0"><span style="opacity:.6">Motor</span><span>Whisper quiet</span></div>
+        <div class="hair" style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule)"><span style="opacity:.6">Programs</span><span>Recline · Breathe · <em>Return</em></span></div>
+      </div>
+
+      <p class="a" style="left:36px;right:36px;bottom:112px;font:400 15px/1.4 var(--sans);opacity:.6">Delivered and set up by our team. A demo in your office on request.</p>
+      <span class="btn a" style="left:36px;right:36px;bottom:34px;height:60px;justify-content:space-between;font-size:18px">Request a proposal<svg class="i"><use href="#i-arrow"/></svg></span>
+    </div>
+  </div>
+
+  <!-- the device's own program -->
+  <div class="tile dark" style="left:1192px;top:226px;width:640px;height:500px;background:var(--glow-c);">
+    <div class="a lbl" style="left:44px;right:44px;top:44px;display:flex;justify-content:space-between;"><span style="opacity:.7">On the lounger · Zero-gravity reset</span><span style="display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;background:var(--sage);display:block"></i>Breathe</span></div>
+    <p class="a" style="left:40px;top:118px;font:400 184px/.9 var(--sans);letter-spacing:-.045em;"><em style="letter-spacing:-.04em">06</em>:15</p>
+    <p class="a" style="left:44px;top:304px;font:400 26px/1.2 var(--sans);opacity:.85">remaining of <em>a ten-minute program</em></p>
+    <div class="a" style="left:44px;right:44px;top:369px;height:4px;background:rgba(239,243,233,.22)"><i style="display:block;width:37.5%;height:100%;background:var(--mist)"></i></div>
+    <div class="a" style="left:44px;bottom:40px;display:flex;gap:10px;"><span class="btn ol" style="color:var(--mist);height:48px;font-size:16px">+ 5 minutes</span><span class="btn lt" style="height:48px;font-size:16px">Return upright</span></div>
+  </div>
+  <!-- preset programs -->
+  <div class="tile" style="left:1192px;top:738px;width:640px;height:262px;background:var(--mist);padding:30px 44px;">
+    <div class="lbl" style="display:flex;justify-content:space-between;"><span>Preset programs</span><span style="opacity:.55">Ten minutes each</span></div>
+    <div style="margin-top:16px;font:400 19px/1 var(--sans);">
+      <div class="hair" style="display:flex;justify-content:space-between;padding:13px 0"><span>Recline</span><span style="opacity:.6">Feet above the heart, spine at rest</span></div>
+      <div class="hair" style="display:flex;justify-content:space-between;padding:13px 0"><span style="display:flex;align-items:center;gap:10px">Breathe<i style="width:8px;height:8px;background:var(--moss);display:block"></i></span><span style="opacity:.6">A slow, guided breathing pace</span></div>
+      <div class="hair" style="display:flex;justify-content:space-between;padding:13px 0"><span>Return</span><span style="opacity:.6">Eases you upright, clear-headed</span></div>
+      <div class="hair" style="display:flex;justify-content:space-between;padding:13px 0"><span>Quiet motor</span><span style="opacity:.6"><em>Barely there</em></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 MOBILE ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Website · Mobile</span><span>09 / 13</span></span></div>
+  <h2 class="ttl">On the <em>phone</em></h2>
+  <p class="note"><b>What to notice</b>The grid survives the small screen: stacked square tiles, big type, one rectangular action per screen.</p>
+
+  <div class="a" style="left:88px;top:470px;width:1744px;height:530px;background:radial-gradient(60% 95% at 50% 0%, #C8CAAC 0%, #8FA585 18%, #5E7A56 34%, #1D3B1A 64%, #081F0A 100%);"></div>
+
+  <!-- phone 1: home -->
+  <div class="phone" style="left:300px;top:216px;transform:scale(.92);">
+    <div class="scr"><div class="island"></div>
+      <div class="sb"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><use href="#s-signal"/></svg><svg viewBox="0 0 16 12"><use href="#s-wifi"/></svg><svg viewBox="0 0 27 12"><use href="#s-batt"/></svg></span></div>
+      <div style="height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--rule)"><span class="logo-ph" style="font-size:26px"></span><svg class="i" style="width:26px;height:26px"><use href="#i-menu2"/></svg></div>
+      <div style="padding:8px;">
+        <div class="dark" style="background:var(--forest);height:396px;position:relative;">
+          <p class="a lbl" style="left:24px;top:26px;font-size:14px;opacity:.6">The recovery lounger</p>
+          <p class="a" style="left:24px;top:64px;right:20px;font:400 42px/1 var(--sans);letter-spacing:-.035em">Zero-gravity rest<br>in the middle of<br><em style="white-space:nowrap">a working day.</em></p>
+          <span class="btn lt a" style="left:24px;right:24px;bottom:24px;height:50px;justify-content:space-between;font-size:16px">Explore the lounger<svg class="i"><use href="#i-arrow"/></svg></span>
+        </div>
+        <div style="height:250px;margin-top:8px;"><img class="cover" src="assets/img/sg-agave.jpg" alt="" style="object-position:50% 40%"></div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- phone 2: product detail -->
+  <div class="phone" style="left:775px;top:216px;transform:scale(.92);">
+    <div class="scr" style="background:var(--mist)"><div class="island"></div>
+      <div class="a" style="left:0;top:0;width:368px;height:330px;"><img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:62% 50%"><div class="a" style="left:0;right:0;top:0;height:130px;background:linear-gradient(rgba(8,31,10,.78),rgba(8,31,10,.35) 55%,rgba(8,31,10,0))"></div></div>
+      <div class="sb dark"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><use href="#s-signal"/></svg><svg viewBox="0 0 16 12"><use href="#s-wifi"/></svg><svg viewBox="0 0 27 12"><use href="#s-batt"/></svg></span></div>
+      <span class="a" style="left:16px;top:64px;width:40px;height:40px;background:var(--mist);display:flex;align-items:center;justify-content:center"><svg class="i" style="width:20px;height:20px"><use href="#i-back"/></svg></span>
+      <div class="a" style="left:0;right:0;top:330px;padding:24px 22px;">
+        <div class="lbl" style="font-size:14px;display:flex;justify-content:space-between"><span style="opacity:.6">Recovery lounger</span><span>Original</span></div>
+        <p style="font:400 36px/1 var(--sans);letter-spacing:-.03em;margin-top:14px">The lounger, <em>in Moss</em></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;">
+          <div>
+            <p class="lbl" style="font-size:14px;display:flex;gap:6px"><span style="opacity:.6">Upholstery</span><span>Moss</span></p>
+            <div style="display:flex;gap:6px;margin-top:10px;"><i style="width:28px;height:28px;background:var(--moss);display:block;box-shadow:0 0 0 2px var(--mist),0 0 0 3px var(--pine)"></i><i style="width:28px;height:28px;background:var(--sage);display:block;box-shadow:inset 0 0 0 1px var(--rule)"></i><i style="width:28px;height:28px;background:var(--forest);display:block"></i><i style="width:28px;height:28px;background:var(--pine);display:block"></i></div>
+          </div>
+          <div>
+            <p class="lbl" style="font-size:14px;display:flex;gap:6px"><span style="opacity:.6">Shell</span><span>Mist</span></p>
+            <div style="display:flex;gap:6px;margin-top:10px;"><i style="width:28px;height:28px;background:var(--mist);display:block;box-shadow:0 0 0 2px var(--mist),0 0 0 3px var(--pine),inset 0 0 0 1px var(--rule)"></i><i style="width:28px;height:28px;background:var(--pine);display:block"></i></div>
+          </div>
+        </div>
+        <div class="hair" style="margin-top:22px;padding-top:14px;display:flex;justify-content:space-between;font:400 15px/1 var(--sans)"><span>Programs</span><span>Recline · Breathe · Return</span></div>
+        <div class="hair" style="margin-top:14px;padding-top:14px;display:flex;justify-content:space-between;font:400 15px/1 var(--sans)"><span>Motor</span><span>Whisper quiet</span></div>
+        <div class="hair" style="margin-top:14px;padding-top:14px;display:flex;justify-content:space-between;font:400 15px/1 var(--sans)"><span>Footprint</span><span><em>An office corner</em></span></div>
+        <div class="hair" style="margin-top:14px;padding-top:14px;display:flex;justify-content:space-between;font:400 15px/1 var(--sans)"><span>Set-up</span><span>By our team</span></div>
+      </div>
+      <span class="btn a" style="left:22px;right:22px;bottom:40px;height:56px;justify-content:space-between;font-size:16px">Request a demo<svg class="i"><use href="#i-arrow"/></svg></span>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- phone 3: journal -->
+  <div class="phone" style="left:1250px;top:216px;transform:scale(.92);">
+    <div class="scr"><div class="island"></div>
+      <div class="sb"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><use href="#s-signal"/></svg><svg viewBox="0 0 16 12"><use href="#s-wifi"/></svg><svg viewBox="0 0 27 12"><use href="#s-batt"/></svg></span></div>
+      <div style="height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--rule)"><svg class="i"><use href="#i-back"/></svg><span class="lbl" style="font-size:16px">Journal</span><svg class="i"><use href="#i-save"/></svg></div>
+      <div style="padding:24px 22px 0;">
+        <p class="lbl" style="font-size:14px;opacity:.6">Rest · 4 min read</p>
+        <p style="font:400 38px/1.02 var(--sans);letter-spacing:-.035em;margin-top:14px">Why ten minutes is <em>enough.</em></p>
+      </div>
+      <div style="height:300px;margin:22px 8px 0;"><img class="cover" src="assets/img/sg-portrait-bw.jpg" alt="" style="object-position:50% 35%"></div>
+      <div style="padding:22px 22px 0;font:400 16px/1.5 var(--sans);">
+        <p>Most of us hit a wall mid-afternoon. A short, deliberate pause, lying back with eyes closed, is often all it takes to come back clear.</p>
+        <p style="margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font:italic 400 21px/1.25 var(--serif)">“Ten minutes is short enough to take, long enough to matter.”</p>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 INSTAGRAM PROFILE ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Social · Instagram profile</span><span>10 / 13</span></span></div>
+  <h2 class="ttl">Instagram <em>profile</em></h2>
+  <p class="note"><b>What to notice</b>Restraint as a signal: the profile looks curated, not busy. A contact sheet, not a noticeboard.</p>
+
+  <div class="a" style="left:88px;top:330px;width:780px;height:670px;background:var(--forest)"></div>
+  <!-- phone -->
+  <div class="phone" style="left:298px;top:226px;transform:scale(.92);">
+    <div class="scr" style="background:var(--mist);color:var(--pine)"><div class="island"></div>
+      <div class="sb"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><use href="#s-signal"/></svg><svg viewBox="0 0 16 12"><use href="#s-wifi"/></svg><svg viewBox="0 0 27 12"><use href="#s-batt"/></svg></span></div>
+      <div style="height:40px;display:flex;align-items:center;padding:0 16px;gap:4px;font:500 20px/1 var(--sans)">brandname<svg class="i" style="width:16px;height:16px"><use href="#i-chev"/></svg><span style="margin-left:auto;display:flex;gap:18px"><svg class="i"><use href="#i-plus"/></svg><svg class="i"><use href="#i-menu"/></svg></span></div>
+      <div style="display:flex;align-items:center;padding:8px 16px 0;gap:22px;">
+        <span class="avatar-ph" style="width:84px;height:84px;background:var(--forest);display:flex;align-items:center;justify-content:center;color:var(--mist)"><span class="logo-ph" style="font-size:24px;padding:0 .6em"></span></span>
+        <div style="display:flex;flex:1;justify-content:space-between;text-align:left;font:400 13px/1.2 var(--sans)">
+          <div><b style="font:500 17px/1.2 var(--sans);display:block">36</b>posts</div><div><b style="font:500 17px/1.2 var(--sans);display:block">1,204</b>followers</div><div><b style="font:500 17px/1.2 var(--sans);display:block">180</b>following</div>
+        </div>
+      </div>
+      <div style="padding:10px 16px 0;font:400 13.5px/1.35 var(--sans)">
+        <b style="font-weight:500">brandname</b><br><span style="opacity:.6">Wellness equipment</span><br>Zero-gravity recovery loungers for the workplace.<br>Ten quiet minutes, built into the office.<br><span style="color:var(--forest);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px">brandname.com</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 0;font:500 13.5px/1 var(--sans);text-align:center">
+        <span style="background:var(--pine);color:var(--mist);padding:9px 0">Follow</span><span style="background:var(--sage);padding:9px 0">Message</span>
+      </div>
+      <div style="display:flex;gap:11px;padding:12px 16px 0;font:400 11.5px/1 var(--sans);text-align:center">
+        <div><span class="avatar-ph" style="width:58px;height:58px;background:var(--glow);box-shadow:0 0 0 1px var(--rule), inset 0 0 0 3px var(--mist)"></span><p style="margin-top:6px">Lounger</p></div>
+        <div><span class="avatar-ph" style="width:58px;height:58px;background:var(--forest);box-shadow:0 0 0 1px var(--rule), inset 0 0 0 3px var(--mist)"></span><p style="margin-top:6px">Offices</p></div>
+        <div><span class="avatar-ph" style="width:58px;height:58px;background:var(--moss);box-shadow:0 0 0 1px var(--rule), inset 0 0 0 3px var(--mist)"></span><p style="margin-top:6px">Reset</p></div>
+        <div><span class="avatar-ph" style="width:58px;height:58px;background:var(--sage);box-shadow:0 0 0 1px var(--rule), inset 0 0 0 3px var(--mist)"></span><p style="margin-top:6px">Journal</p></div>
+        <div><span class="avatar-ph" style="width:58px;height:58px;background:var(--pine);box-shadow:0 0 0 1px var(--rule), inset 0 0 0 3px var(--mist)"></span><p style="margin-top:6px">FAQ</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:12px;height:40px;align-items:center;justify-items:center;border-bottom:1px solid var(--rule);">
+        <svg class="i" style="width:22px;height:22px"><use href="#i-grid"/></svg><svg class="i" style="opacity:.4"><use href="#i-reel"/></svg><svg class="i" style="opacity:.4"><use href="#i-tag"/></svg>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;">
+        <div style="height:110px"><img class="cover" src="assets/img/sg-eyes-fern.jpg" alt=""></div>
+        <div style="height:110px;background:var(--forest);color:var(--mist);padding:12px;font:400 15px/1.05 var(--sans);letter-spacing:-.02em;display:flex;align-items:flex-end"><p>Ten minutes, <em>well spent.</em></p></div>
+        <div style="height:110px"><img class="cover" src="assets/img/sg-agave.jpg" alt=""></div>
+        <div style="height:110px;background:var(--glow);color:var(--mist);padding:12px;font:400 15px/1.05 var(--sans);letter-spacing:-.02em;display:flex;align-items:flex-end"><p>Now in<br><em>Moss.</em></p></div>
+        <div style="height:110px"><img class="cover" src="assets/img/sg-portrait-bw.jpg" alt=""></div>
+        <div style="height:110px;background:var(--sage);color:var(--pine);padding:12px;font:italic 400 15px/1.1 var(--serif);display:flex;align-items:flex-end"><p>“Rest is part of the work.”</p></div>
+        <div style="height:110px"><img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:58% 50%"></div>
+        <div style="height:110px;background:var(--pine);color:var(--mist);padding:12px;font:400 15px/1.05 var(--sans);letter-spacing:-.02em;display:flex;align-items:flex-end"><p>How to reset<br><em>in ten.</em></p></div>
+        <div style="height:110px"><img class="cover" src="assets/img/sg-palm-texture.jpg" alt=""></div>
+      </div>
+      <div class="homebar" style="color:var(--pine)"></div>
+    </div>
+  </div>
+
+  <!-- annotation -->
+  <div class="a" style="left:960px;top:226px;width:872px;">
+    <p class="lbl" style="opacity:.6">Grid rhythm</p>
+    <p style="font:400 56px/1.02 var(--sans);letter-spacing:-.032em;margin-top:22px">A checkerboard of <em>image and type.</em></p>
+    <p style="font:400 21px/1.45 var(--sans);color:var(--forest);margin-top:24px;width:700px">Photo, type, photo. Never two type tiles side by side. The feed reads like a contact sheet from one calm shoot.</p>
+  </div>
+  <div class="a" style="left:960px;top:474px;width:526px;height:526px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font:500 13px/1 var(--sans);">
+    <div style="position:relative"><img class="cover" src="assets/img/sg-eyes-fern.jpg" alt=""><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">P</span></div>
+    <div style="position:relative;background:var(--forest);color:var(--mist);display:flex;align-items:flex-end;padding:18px;font:400 24px/1.05 var(--sans);letter-spacing:-.02em;"><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">T</span><p>Ten minutes,<br><em>well spent.</em></p></div>
+    <div style="position:relative"><img class="cover" src="assets/img/sg-agave.jpg" alt=""><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">P</span></div>
+    <div style="position:relative;background:var(--glow);color:var(--mist);display:flex;align-items:flex-end;padding:18px;font:400 24px/1.05 var(--sans);letter-spacing:-.02em;"><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">T</span><p>Now in<br><em>Moss.</em></p></div>
+    <div style="position:relative"><img class="cover" src="assets/img/sg-portrait-bw.jpg" alt=""><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">P</span></div>
+    <div style="position:relative;background:var(--mist);display:flex;align-items:flex-end;padding:18px;letter-spacing:0;font:italic 400 23px/1.1 var(--serif);"><span class="a" style="left:10px;top:10px;background:var(--pine);color:var(--mist);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">T</span><p>“Rest is part<br>of the work.”</p></div>
+    <div style="position:relative"><img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:58% 50%"><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">P</span></div>
+    <div style="position:relative;background:var(--pine);color:var(--mist);display:flex;align-items:flex-end;padding:18px;font:400 24px/1.05 var(--sans);letter-spacing:-.02em;"><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">T</span><p>How to reset<br><em>in ten.</em></p></div>
+    <div style="position:relative"><img class="cover" src="assets/img/sg-palm-texture.jpg" alt=""><span class="a" style="left:10px;top:10px;background:var(--mist);color:var(--pine);padding:5px 7px;font:normal 500 13px/1 var(--sans);letter-spacing:0">P</span></div>
+  </div>
+  <div class="a" style="left:1526px;top:474px;width:306px;font:400 19px/1.35 var(--sans);">
+    <div class="hair" style="padding:14px 0;display:grid;grid-template-columns:36px 1fr"><b style="font-weight:500">P</b><span>Photo: botanicals, B&amp;W people, the lounger</span></div>
+    <div class="hair" style="padding:14px 0;display:grid;grid-template-columns:36px 1fr"><b style="font-weight:500">T</b><span>Type: one line on green or glow</span></div>
+    <div class="hair" style="padding:14px 0;display:grid;grid-template-columns:36px 1fr"><i style="width:9px;height:9px;background:var(--moss);display:block;margin-top:7px"></i><span>Avatar holds a placeholder until the mark exists</span></div>
+    <div class="hair" style="padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:36px 1fr"><i style="width:9px;height:9px;background:var(--moss);display:block;margin-top:7px"></i><span>Highlights as colour swatches</span></div>
+  </div>
+</section>
+
+<!-- ============ 11 FEED POSTS ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Social · Feed posts</span><span>11 / 13</span></span></div>
+  <h2 class="ttl">Feed <em>posts</em></h2>
+  <p class="note"><b>What to notice</b>Four templates, one system: photo with a green caption block, a serif quote, a glow carousel cover and a calm how-to card.</p>
+
+  <!-- post 1 -->
+  <div class="ig" style="left:88px;top:280px;width:416px;">
+    <div class="ighd"><span class="avatar-ph" style="width:30px;height:30px;background:var(--forest)"></span>brandname<svg class="i dots" style="width:20px"><use href="#i-dot3"/></svg></div>
+    <div style="height:520px;position:relative;overflow:hidden;">
+      <img class="cover" src="assets/img/sg-glass-profile.jpg" alt="">
+      <div class="a" style="left:0;bottom:0;width:250px;background:var(--forest);color:var(--mist);padding:18px 20px;font:400 22px/1.05 var(--sans);letter-spacing:-.02em">Close your eyes.<br><em>We’ll keep time.</em></div>
+    </div>
+    <div class="igact" style="color:var(--pine)"><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-comment"/></svg><svg class="i"><use href="#i-send"/></svg><svg class="i sv"><use href="#i-save"/></svg></div>
+    <p class="igcap" style="padding-bottom:16px"><b>brandname</b> Ten minutes, back before your next call.</p>
+  </div>
+  <!-- post 2 -->
+  <div class="ig" style="left:530px;top:280px;width:416px;">
+    <div class="ighd"><span class="avatar-ph" style="width:30px;height:30px;background:var(--forest)"></span>brandname<svg class="i dots" style="width:20px"><use href="#i-dot3"/></svg></div>
+    <div class="dark" style="height:520px;position:relative;background:var(--forest);">
+      <p class="a lbl" style="left:30px;top:30px;font-size:15px;opacity:.6">On rest</p>
+      <p class="a" style="left:30px;right:30px;top:120px;font:italic 400 46px/1.08 var(--serif);letter-spacing:-.015em">“Rest isn’t<br>time off.<br>It’s part of<br>the work.”</p>
+      <div class="a hair-l" style="left:30px;right:30px;bottom:30px;padding-top:12px;display:flex;justify-content:space-between;font:400 13px/1 var(--sans);opacity:.7"><span>Journal</span><span>No. 03</span></div>
+    </div>
+    <div class="igact" style="color:var(--pine)"><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-comment"/></svg><svg class="i"><use href="#i-send"/></svg><svg class="i sv"><use href="#i-save"/></svg></div>
+    <p class="igcap" style="padding-bottom:16px"><b>brandname</b> A line we keep coming back to.</p>
+  </div>
+  <!-- post 3 -->
+  <div class="ig" style="left:972px;top:280px;width:416px;">
+    <div class="ighd"><span class="avatar-ph" style="width:30px;height:30px;background:var(--forest)"></span>brandname<svg class="i dots" style="width:20px"><use href="#i-dot3"/></svg></div>
+    <div class="dark" style="height:520px;position:relative;background:var(--glow);">
+      <span class="a" style="right:18px;top:18px;background:rgba(8,31,10,.55);color:var(--mist);font:500 12px/1 var(--sans);padding:7px 10px;border-radius:0">1/6</span>
+      <p class="a lbl" style="left:30px;top:30px;font-size:15px;opacity:.7">Introducing</p>
+      <p class="a" style="left:30px;right:30px;bottom:30px;font:400 48px/1 var(--sans);letter-spacing:-.035em">The lounger, <em>in six details.</em></p>
+    </div>
+    <div class="igact" style="color:var(--pine);position:relative"><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-comment"/></svg><svg class="i"><use href="#i-send"/></svg>
+      <svg class="i sv"><use href="#i-save"/></svg></div>
+    <p class="igcap" style="padding-bottom:16px"><b>brandname</b> From the motor to the upholstery. Swipe →</p>
+  </div>
+  <!-- post 4 -->
+  <div class="ig" style="left:1414px;top:280px;width:418px;">
+    <div class="ighd"><span class="avatar-ph" style="width:30px;height:30px;background:var(--forest)"></span>brandname<svg class="i dots" style="width:20px"><use href="#i-dot3"/></svg></div>
+    <div style="height:520px;position:relative;background:var(--mist);color:var(--pine)">
+      <p class="a lbl" style="left:30px;top:30px;font-size:15px;opacity:.6">Guide</p>
+      <p class="a" style="left:30px;right:30px;top:62px;font:400 46px/1 var(--sans);letter-spacing:-.034em">How to reset<br><em>in ten minutes</em></p>
+      <div class="a" style="left:30px;right:30px;bottom:30px;font:400 17px/1 var(--sans)">
+        <div class="hair" style="display:grid;grid-template-columns:76px 1fr;padding:14px 0"><span style="opacity:.55">00:00</span><span>Lie back, feet up</span></div>
+        <div class="hair" style="display:grid;grid-template-columns:76px 1fr;padding:14px 0"><span style="opacity:.55">02:00</span><span>Slow the out-breath</span></div>
+        <div class="hair" style="display:grid;grid-template-columns:76px 1fr;padding:14px 0"><span style="opacity:.55">05:00</span><span>Eyes closed, <em>let go</em></span></div>
+        <div class="hair" style="display:grid;grid-template-columns:76px 1fr;padding:14px 0"><span style="opacity:.55">09:00</span><span>Lounger returns, <em>sit up</em></span></div>
+      </div>
+    </div>
+    <div class="igact" style="color:var(--pine)"><svg class="i"><use href="#i-heart"/></svg><svg class="i"><use href="#i-comment"/></svg><svg class="i"><use href="#i-send"/></svg><svg class="i sv"><use href="#i-save"/></svg></div>
+    <p class="igcap" style="padding-bottom:16px"><b>brandname</b> Save this for your 3pm slump.</p>
+  </div>
+
+  <div class="a" style="left:88px;top:976px;width:1744px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;" >
+    <p class="cap"><span style="font-weight:500">01</span>&nbsp;&nbsp;Photo + caption block</p>
+    <p class="cap"><span style="font-weight:500">02</span>&nbsp;&nbsp;Quote</p>
+    <p class="cap"><span style="font-weight:500">03</span>&nbsp;&nbsp;Carousel cover: product reveal</p>
+    <p class="cap"><span style="font-weight:500">04</span>&nbsp;&nbsp;How-to card</p>
+  </div>
+</section>
+
+<!-- ============ 12 STORIES & REELS ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Social · Stories &amp; Reels</span><span>12 / 13</span></span></div>
+  <h2 class="ttl">Stories <em>&amp; reels</em></h2>
+  <p class="note"><b>What to notice</b>Stickers and overlays become square, flat, editorial blocks. The system holds even in the busiest format.</p>
+
+  <!-- story 1 poll -->
+  <div class="tile dark" style="left:88px;top:232px;width:405px;height:720px;">
+    <img class="cover" src="assets/img/sg-motion-portrait.jpg" alt="" style="object-position:86% 50%">
+    <div class="a" style="left:12px;right:12px;top:12px;height:2px;background:rgba(239,243,233,.4)"><i style="display:block;height:100%;width:33%;background:var(--mist)"></i></div>
+    <div class="a" style="left:14px;top:28px;display:flex;align-items:center;gap:8px;font:500 13px/1 var(--sans)"><span class="avatar-ph" style="width:28px;height:28px;background:var(--moss);box-shadow:0 0 0 1.5px var(--mist)"></span>brandname <span style="opacity:.6;font-weight:400">2h</span></div>
+    <div class="a" style="left:40px;right:40px;bottom:84px;background:var(--mist);color:var(--pine);padding:22px 22px 18px;">
+      <p style="font:400 24px/1.1 var(--sans);letter-spacing:-.02em">When does your<br><em>afternoon dip</em> hit?</p>
+      <div style="margin-top:16px;font:400 16px/1 var(--sans);">
+        <div style="border:1px solid var(--rule);padding:13px 14px;display:flex;justify-content:space-between"><span>Before 14:00</span></div>
+        <div style="border:1px solid var(--rule);border-top:0;padding:13px 14px;display:flex;justify-content:space-between"><span>After 15:00</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- story 2 reel cover -->
+  <div class="tile dark" style="left:534px;top:232px;width:405px;height:720px;">
+    <div class="a" style="left:0;right:0;top:0;bottom:168px;overflow:hidden"><img src="assets/img/sg-eyes-fern.jpg" alt="" style="position:absolute;width:820px;height:820px;max-width:none;left:-50px;top:-200px"></div>
+    <svg class="i a" style="right:16px;top:18px;width:26px;height:26px"><use href="#i-reel"/></svg>
+    <div class="a" style="left:0;right:0;bottom:0;height:168px;background:var(--forest);padding:26px 26px 30px;">
+      <p class="lbl" style="font-size:14px;opacity:.6">Reel · 0:45</p>
+      <p style="font:400 44px/1 var(--sans);letter-spacing:-.035em;margin-top:14px">The ten-minute <em>reset</em></p>
+    </div>
+  </div>
+  <!-- story 3 timer -->
+  <div class="tile dark" style="left:981px;top:232px;width:405px;height:720px;background:var(--glow-c);">
+    <div class="a" style="left:12px;right:12px;top:12px;height:2px;background:rgba(239,243,233,.4)"><i style="display:block;height:100%;width:50%;background:var(--mist)"></i></div>
+    <div class="a" style="left:14px;top:28px;display:flex;align-items:center;gap:8px;font:500 13px/1 var(--sans)"><span class="avatar-ph" style="width:28px;height:28px;background:var(--moss);box-shadow:0 0 0 1.5px var(--mist)"></span>brandname <span style="opacity:.6;font-weight:400">40m</span></div>
+    <p class="a lbl" style="left:30px;top:150px;font-size:17px;opacity:.75">Desk reset, follow along</p>
+    <p class="a" style="left:26px;top:186px;font:400 132px/.9 var(--sans);letter-spacing:-.045em"><em style="letter-spacing:-.04em">05</em>:00</p>
+    <div class="a" style="left:0;right:0;top:340px;background:var(--pine);padding:18px 30px 14px;font:400 19px/1 var(--sans)">
+      <p class="lbl" style="font-size:14px;opacity:.6;margin-bottom:6px">Slow breathing</p>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule-l)"><span>Breathe in</span><span style="opacity:.6">4</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule-l)"><span>Hold</span><span style="opacity:.6">4</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0"><span>Breathe out</span><span style="opacity:.6">6</span></div>
+    </div>
+    <p class="a" style="left:30px;right:30px;bottom:40px;font:400 30px/1.05 var(--sans);letter-spacing:-.025em">No lounger yet?<br><em>Start from your desk.</em></p>
+  </div>
+  <!-- story 4 room launch -->
+  <div class="tile dark" style="left:1427px;top:232px;width:405px;height:720px;">
+    <img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:57% 50%">
+    <div class="a" style="left:0;right:0;top:0;height:170px;background:linear-gradient(rgba(8,31,10,.75),rgba(8,31,10,0))"></div>
+    <div class="a" style="left:12px;right:12px;top:12px;height:2px;background:rgba(239,243,233,.4)"><i style="display:block;height:100%;width:37%;background:var(--mist)"></i></div>
+    <div class="a" style="left:14px;top:28px;display:flex;align-items:center;gap:8px;font:500 13px/1 var(--sans)"><span class="avatar-ph" style="width:28px;height:28px;background:var(--moss);box-shadow:0 0 0 1.5px var(--mist)"></span>brandname <span style="opacity:.8;font-weight:400">1h</span></div>
+    <div class="a" style="left:0;right:0;bottom:0;background:var(--forest);padding:26px 26px 26px;">
+      <p class="lbl" style="font-size:14px;opacity:.6">New finish</p>
+      <p style="font:400 44px/1 var(--sans);letter-spacing:-.035em;margin-top:14px">Now in <em>Moss</em></p>
+      <span style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--mist);color:var(--pine);font:500 14px/1 var(--sans);padding:11px 14px"><svg class="i" style="width:16px;height:16px"><use href="#i-ne"/></svg>brandname.com/lounger</span>
+    </div>
+  </div>
+
+  <div class="a" style="left:88px;top:976px;width:1744px;display:grid;grid-template-columns:repeat(4,1fr);gap:41.33px;">
+    <p class="cap"><span style="font-weight:500">01</span>&nbsp;&nbsp;Story with poll</p>
+    <p class="cap"><span style="font-weight:500">02</span>&nbsp;&nbsp;Reel cover</p>
+    <p class="cap"><span style="font-weight:500">03</span>&nbsp;&nbsp;Timer story</p>
+    <p class="cap"><span style="font-weight:500">04</span>&nbsp;&nbsp;Product launch</p>
+  </div>
+</section>
+
+<!-- ============ 13 LINKEDIN ============ -->
+<section class="slide">
+  <div class="hdr"><span>Sage Grid · Oat</span><span class="r"><span>Social · LinkedIn</span><span>13 / 13</span></span></div>
+  <h2 class="ttl">LinkedIn</h2>
+  <p class="note"><b>What to notice</b>For an HR or People-team buyer this reads as credible and established, closer to a consultancy than a wellness app.</p>
+
+  <!-- company page -->
+  <div class="a" style="left:88px;top:226px;width:1080px;background:var(--mist);color:var(--pine);box-shadow:0 0 0 1px var(--rule);">
+    <div style="height:44px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--rule);color:var(--forest)">
+      <span style="width:26px;height:26px;background:var(--forest);display:block"></span>
+      <span style="width:260px;height:28px;background:var(--sage);display:flex;align-items:center;gap:8px;padding:0 10px;font:400 13px/1 var(--sans);color:rgba(29,59,26,.7)"><svg class="i" style="width:14px;height:14px"><use href="#i-search"/></svg>Search</span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:26px"><svg class="i" style="width:20px;height:20px;color:var(--forest)"><use href="#i-home"/></svg><svg class="i" style="width:20px;height:20px;color:var(--forest)"><use href="#i-grid"/></svg><svg class="i" style="width:20px;height:20px;color:var(--forest)"><use href="#i-comment"/></svg><svg class="i" style="width:20px;height:20px;color:var(--forest)"><use href="#i-bell"/></svg><i style="width:20px;height:20px;background:var(--moss);border-radius:50%;display:block"></i></span>
+    </div>
+    <div style="height:270px;position:relative;background:var(--glow);overflow:hidden">
+      <p class="a" style="left:40px;top:40px;width:470px;color:var(--mist);font:400 44px/1.02 var(--sans);letter-spacing:-.033em">Rest, built into<br><em>the working day.</em></p>
+      <div class="a" style="right:12px;top:12px;bottom:12px;display:grid;grid-template-columns:246px 246px;gap:12px">
+        <img class="cover" src="assets/img/sg-agave.jpg" alt=""><img class="cover" src="assets/img/sg-glass-profile.jpg" alt="" style="object-position:60% 40%">
+      </div>
+    </div>
+    <div style="position:relative;padding:72px 32px 0;">
+      <div class="a" style="left:32px;top:-64px;width:128px;height:128px;background:var(--forest);color:var(--mist);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--mist)"><span class="logo-ph sq" style="font-size:30px"></span></div>
+      <p style="font:500 30px/1.1 var(--sans);letter-spacing:-.01em">brandname</p>
+      <p style="font:400 17px/1.4 var(--sans);margin-top:6px">Zero-gravity recovery loungers and recovery equipment for the workplace.</p>
+      <p style="font:400 15px/1.4 var(--sans);color:rgba(29,59,26,.7);margin-top:4px">Workplace recovery · Wellness equipment</p>
+      <div style="display:flex;gap:10px;margin-top:14px;font:500 16px/1 var(--sans)">
+        <span style="background:var(--pine);color:var(--mist);padding:11px 22px">+ Follow</span>
+        <span style="box-shadow:inset 0 0 0 1px var(--pine);color:var(--pine);padding:11px 22px;display:flex;gap:8px;align-items:center">Visit website<svg class="i" style="width:15px;height:15px"><use href="#i-ne"/></svg></span>
+      </div>
+      <div style="display:flex;gap:34px;margin-top:16px;font:500 15px/1 var(--sans);color:rgba(29,59,26,.6);border-top:1px solid var(--rule)">
+        <span style="padding:16px 0;color:var(--pine);box-shadow:inset 0 -2px 0 var(--pine)">Home</span><span style="padding:16px 0">About</span><span style="padding:16px 0">Posts</span><span style="padding:16px 0">Jobs</span><span style="padding:16px 0">People</span>
+      </div>
+    </div>
+    <div style="background:#E4EBDB;padding:18px 32px 12px;border-top:1px solid var(--rule);">
+      <p style="font:500 19px/1 var(--sans)">About</p>
+      <p style="font:400 16px/1.5 var(--sans);color:var(--forest);margin-top:10px;width:900px">We design and make recovery equipment for offices: zero-gravity loungers, focus pods and hydration stations. Companies place them on their floors and give everyone ten quiet minutes in the working day.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:14px;font:400 15px/1.4 var(--sans);color:#333">
+        <div style="border-top:1px solid var(--rule);padding-top:12px"><span style="opacity:.6">Industry</span><br>Workplace recovery</div>
+        <div style="border-top:1px solid var(--rule);padding-top:12px"><span style="opacity:.6">Specialties</span><br>Recovery loungers · Focus pods</div>
+        <div style="border-top:1px solid var(--rule);padding-top:12px"><span style="opacity:.6">Works with</span><br>HR, People &amp; Facilities teams</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- post -->
+  <div class="a" style="left:1208px;top:226px;width:624px;background:var(--mist);color:var(--pine);box-shadow:0 0 0 1px var(--rule);">
+    <div style="display:flex;gap:12px;padding:18px 20px 0;align-items:center">
+      <span style="width:52px;height:52px;background:var(--forest);color:var(--mist);display:flex;align-items:center;justify-content:center;flex:none"><span class="logo-ph sq" style="font-size:20px;padding:0 .4em"></span></span>
+      <div style="font:400 13px/1.35 var(--sans);color:rgba(29,59,26,.7)"><b style="font:500 16px/1.3 var(--sans);color:var(--pine);display:block">brandname</b>Workplace recovery<br>1d · <svg class="i" style="width:12px;height:12px;vertical-align:-2px"><use href="#i-globe"/></svg></div>
+      <svg class="i" style="margin-left:auto;align-self:flex-start;color:var(--forest)"><use href="#i-dot3"/></svg>
+    </div>
+    <p style="padding:14px 20px 16px;font:400 16px/1.5 var(--sans)">Most teams don’t need another perk. They need ten quiet minutes between meetings.<br><br>Here’s what a recovery lounger on your floor looks like, and how people use it.</p>
+    <div style="height:500px;display:grid;grid-template-columns:1fr 1fr;">
+      <div class="dark" style="background:var(--forest);position:relative;padding:28px;">
+        <p class="lbl" style="font-size:14px;opacity:.6">For People teams</p>
+        <div class="a hair-l" style="left:28px;right:28px;top:200px;padding-top:12px;display:flex;justify-content:space-between;font:400 13px/1 var(--sans);opacity:.75"><span>Buyer’s guide</span><span>No. 01</span></div>
+        <p class="a" style="left:28px;right:20px;bottom:28px;font:400 34px/1.04 var(--sans);letter-spacing:-.03em">What one<br>lounger <em>does<br>for a team.</em></p>
+      </div>
+      <div><img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:60% 50%"></div>
+    </div>
+    <div style="padding:10px 20px;font:400 13px/1 var(--sans);color:rgba(29,59,26,.7);display:flex;justify-content:space-between;border-bottom:1px solid var(--rule)"><span>86 reactions</span><span>12 comments · 4 reposts</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);padding:4px 8px;font:500 15px/1 var(--sans);color:var(--forest);">
+      <span style="display:flex;gap:8px;align-items:center;justify-content:center;padding:14px 0"><svg class="i" style="width:20px;height:20px"><use href="#i-like"/></svg>Like</span>
+      <span style="display:flex;gap:8px;align-items:center;justify-content:center;padding:14px 0"><svg class="i" style="width:20px;height:20px"><use href="#i-comment"/></svg>Comment</span>
+      <span style="display:flex;gap:8px;align-items:center;justify-content:center;padding:14px 0"><svg class="i" style="width:20px;height:20px"><use href="#i-repost"/></svg>Repost</span>
+      <span style="display:flex;gap:8px;align-items:center;justify-content:center;padding:14px 0"><svg class="i" style="width:20px;height:20px"><use href="#i-send"/></svg>Send</span>
+    </div>
+  </div>
+</section>
+
+
+
+</main>
+<script src="assets/deck.js"></script>
+</body>
+</html>
