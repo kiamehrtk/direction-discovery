@@ -8,12 +8,12 @@
 <link rel="stylesheet" href="assets/deck.css">
 <style>
 :root{
-  --pine:#081F0A; --forest:#1D3B1A; --moss:#799172; --sage:#008550; --mist:#EFF3E9;
+  --pine:#081F0A; --forest:#1D3B1A; --moss:#799172; --sage:#D0DBC3; --mist:#EFF3E9; --signal:#008550;
   --rule:rgba(29,59,26,.32); --rule-l:rgba(239,243,233,.28);
   --stage:#0c1a0d;
-  --glow:radial-gradient(120% 120% at 100% 0%, #EFF3E9 0%, #008550 13%, #8FA585 30%, #3F5D3A 50%, #1D3B1A 66%, #081F0A 100%);
-  --glow-bl:radial-gradient(120% 120% at 0% 0%, #3FA477 0%, #A9BC9C 16%, #5E7A56 38%, #1D3B1A 64%, #081F0A 100%);
-  --glow-c:radial-gradient(90% 80% at 70% 15%, #008550 0%, #7E9775 22%, #2F4D2B 48%, #102912 74%, #081F0A 100%);
+  --glow:radial-gradient(120% 120% at 100% 0%, #EFF3E9 0%, #C6D3B8 13%, #8FA585 30%, #3F5D3A 50%, #1D3B1A 66%, #081F0A 100%);
+  --glow-bl:radial-gradient(120% 120% at 0% 0%, #DDE6D2 0%, #A9BC9C 16%, #5E7A56 38%, #1D3B1A 64%, #081F0A 100%);
+  --glow-c:radial-gradient(90% 80% at 70% 15%, #C6D3B8 0%, #7E9775 22%, #2F4D2B 48%, #102912 74%, #081F0A 100%);
   --sans:"Neue Montreal", "Helvetica Neue", Arial, sans-serif;
   --serif:Georgia, "Times New Roman", serif;
 }
@@ -85,6 +85,10 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 .slide .logo-ph{ padding:0 .8em; }
 .slide .logo-ph::before{ font-size:.42em; letter-spacing:-.005em; }
 
+/* RAL 6024 is the accent only: actions, active states and small details */
+.slide .btn:not(.lt):not(.ol){ background:var(--signal); color:#fff; }
+.slide i[style*="width:8px"]{ background:var(--signal) !important; }
+.slide .acc{ background:var(--signal) !important; color:#fff !important; }
 /* soft corners, after Olive Sequence: every box, image and control is rounded */
 .slide [style*="background"]:not(.slide):not(.edge){ border-radius:24px; }
 .slide div:has(> img.cover):not(.edge){ border-radius:24px; overflow:hidden; }
@@ -138,7 +142,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 
 <!-- ============ 01 COVER ============ -->
 <section class="slide" style="background:var(--pine)">
-  <div class="a edge" style="left:0;top:0;width:1044px;height:1080px;background:radial-gradient(110% 90% at 62% 12%, #EFF3E9 0%, #008550 12%, #8FA585 28%, #3F5D3A 48%, #1D3B1A 66%, #081F0A 100%)"></div>
+  <div class="a edge" style="left:0;top:0;width:1044px;height:1080px;background:radial-gradient(110% 90% at 62% 12%, #EFF3E9 0%, #C6D3B8 12%, #8FA585 28%, #3F5D3A 48%, #1D3B1A 66%, #081F0A 100%)"></div>
   <div class="a" style="left:1056px;top:0;width:864px;height:1080px;border-radius:28px 0 0 28px;overflow:hidden"><img class="cover" src="assets/img/sg-glass-profile.jpg" alt=""></div>
   <div class="hdr"><span class="dark">Direction discovery</span><span class="r" style="color:var(--pine)"><span>Session 01</span><span>01 / 14</span></span></div>
 
@@ -220,16 +224,16 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 <section class="slide">
   <div class="hdr"><span>Sage Grid · RAL 6024</span><span class="r"><span>Visual language</span><span>04 / 14</span></span></div>
   <h2 class="ttl">Visual language</h2>
-  <p class="note"><b>What to notice</b>A tight palette of five greens, one grotesk with a serif italic accent, and four rules that keep everything composed.</p>
+  <p class="note"><b>What to notice</b>Five calm greens with one signal green for action, one grotesk with a serif italic accent, and four rules that keep everything composed.</p>
 
   <!-- palette -->
   <div class="a" style="left:88px;top:226px;width:860px;">
     <p class="lbl hair" style="padding-top:16px">Colour palette</p>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px;height:230px;">
-      <div style="background:#081F0A"></div><div style="background:#1D3B1A"></div><div style="background:#799172"></div><div style="background:#008550;box-shadow:inset 0 0 0 1px var(--rule)"></div><div style="background:#EFF3E9"></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:24px;height:230px;">
+      <div style="background:#081F0A"></div><div style="background:#1D3B1A"></div><div style="background:#799172"></div><div style="background:#D0DBC3;box-shadow:inset 0 0 0 1px var(--rule)"></div><div style="background:#EFF3E9"></div><div style="background:#008550"></div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px;font:400 20px/1.35 var(--sans)">
-      <div>Pine<br><span style="opacity:.6;font-size:16px">#081F0A</span></div><div>Forest<br><span style="opacity:.6;font-size:16px">#1D3B1A</span></div><div>Moss<br><span style="opacity:.6;font-size:16px">#799172</span></div><div>RAL 6024<br><span style="opacity:.6;font-size:16px">#008550 · paper</span></div><div>Mist<br><span style="opacity:.6;font-size:16px">#EFF3E9</span></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px;font:400 20px/1.35 var(--sans)">
+      <div>Pine<br><span style="opacity:.6;font-size:16px">#081F0A</span></div><div>Forest<br><span style="opacity:.6;font-size:16px">#1D3B1A</span></div><div>Moss<br><span style="opacity:.6;font-size:16px">#799172</span></div><div>Sage<br><span style="opacity:.6;font-size:16px">#D0DBC3 · paper</span></div><div>Mist<br><span style="opacity:.6;font-size:16px">#EFF3E9</span></div><div>RAL 6024<br><span style="opacity:.6;font-size:16px">#008550 · accent</span></div>
     </div>
   </div>
   <!-- type -->
@@ -266,7 +270,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
     </div>
     <div style="background:var(--mist);position:relative;">
       <div class="a" style="left:28px;top:28px;right:28px;height:200px;background:var(--glow)"></div>
-      <p class="a" style="left:28px;bottom:28px;right:28px;font:400 20px/1.3 var(--sans)"><span style="font-weight:500">One gradient: Pine into RAL 6024.</span><br><span style="opacity:.65">A soft radial glow, like light in shade.</span></p>
+      <p class="a" style="left:28px;bottom:28px;right:28px;font:400 20px/1.3 var(--sans)"><span style="font-weight:500">One gradient: Pine into Sage.</span><br><span style="opacity:.65">A soft radial glow, like light in shade.</span></p>
     </div>
     <div style="background:var(--mist);position:relative;">
       <div class="a" style="left:28px;top:28px;right:28px;height:200px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
@@ -281,23 +285,23 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 <!-- ============ 05 WHY THESE COLOURS ============ -->
 <section class="slide">
   <style>
-    .wc{ position:absolute; left:88px; top:226px; width:1744px; height:774px; display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .wc{ position:absolute; left:88px; top:226px; width:1744px; height:774px; display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
     .wc > div{ position:relative; display:flex; flex-direction:column; padding:34px 32px 32px; }
-    .wc .nm{ font:400 52px/1 var(--sans); letter-spacing:-.032em; margin-top:18px; }
+    .wc .nm{ font:400 46px/1 var(--sans); letter-spacing:-.032em; margin-top:18px; }
     .wc .hx{ font:400 18px/1 var(--sans); opacity:.7; margin-top:12px; }
     .wc .bt{ margin-top:auto; }
     .wc .row{ border-top:1px solid var(--rule-l); padding-top:14px; margin-top:18px; }
     .wc .row:first-child{ margin-top:0; }
     .wc .k{ font:500 15px/1 var(--sans); letter-spacing:-.005em; opacity:.62; margin-bottom:9px; }
     .wc .rl{ font:400 18px/1.35 var(--sans); min-height:2.7em; }
-    .wc .fl{ font:italic 400 25px/1.15 var(--serif); letter-spacing:-.01em; min-height:2.3em; }
-    .wc .wy{ font:400 17px/1.42 var(--sans); min-height:7.1em; }
+    .wc .fl{ font:italic 400 25px/1.15 var(--serif); letter-spacing:-.01em; min-height:3.45em; }
+    .wc .wy{ font:400 17px/1.42 var(--sans); min-height:8.6em; }
     .wc .lt .row{ border-top-color:var(--rule); }
     .wc .md .row{ border-top-color:rgba(8,31,10,.28); }
   </style>
   <div class="hdr"><span>Sage Grid · RAL 6024</span><span class="r"><span>Why these colours</span><span>05 / 14</span></span></div>
   <h2 class="ttl">Why these <em>colours</em></h2>
-  <p class="note" style="width:860px"><b>Deep greens, set on one sharp signal green.</b>The dark greens keep the brand disciplined. RAL 6024 makes it unmistakable. Dark to bright mirrors the product: from tension to energy.</p>
+  <p class="note" style="width:860px"><b>Calm greens, with one signal green for action.</b>The deep greens and sage paper keep the brand calm and editorial. RAL 6024 appears only where people act: buttons, links and small details.</p>
 
   <div class="wc">
     <div class="dark" style="background:var(--pine)">
@@ -329,11 +333,11 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
     </div>
     <div class="lt" style="background:var(--sage);box-shadow:inset 0 0 0 1px var(--rule)">
       <span class="lbl" style="opacity:.55">04</span>
-      <p class="nm">RAL 6024</p><p class="hx">#008550</p>
+      <p class="nm">Sage</p><p class="hx">#D0DBC3</p>
       <div class="bt">
         <div class="row"><p class="k">Role</p><p class="rl">The paper: page backgrounds.</p></div>
-        <div class="row"><p class="k">Feeling</p><p class="fl">Bright, alive, confident.</p></div>
-        <div class="row"><p class="k">Why we chose it</p><p class="wy">A vivid traffic green as the ground makes the brand recognisable from across a room, and shows recovery as energy, not only rest.</p></div>
+        <div class="row"><p class="k">Feeling</p><p class="fl">Calm, fresh, never sterile.</p></div>
+        <div class="row"><p class="k">Why we chose it</p><p class="wy">It replaces clinical office white. A tinted ground makes every page feel like a quieter room.</p></div>
       </div>
     </div>
     <div class="lt" style="background:var(--mist)">
@@ -345,8 +349,17 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
         <div class="row"><p class="k">Why we chose it</p><p class="wy">A clean working surface for interfaces and longer text. It keeps legibility high while staying inside the green family.</p></div>
       </div>
     </div>
+    <div class="dark" style="background:#008550">
+      <span class="lbl" style="opacity:.7">06</span>
+      <p class="nm">RAL 6024</p><p class="hx" style="opacity:.85">#008550</p>
+      <div class="bt">
+        <div class="row"><p class="k" style="opacity:.8">Role</p><p class="rl">The accent: buttons, links, small details.</p></div>
+        <div class="row"><p class="k" style="opacity:.8">Feeling</p><p class="fl">Energy, a clear signal.</p></div>
+        <div class="row"><p class="k" style="opacity:.8">Why we chose it</p><p class="wy">Used sparingly, it shows people where to act. One bright green against the calm ones keeps the brand alert without losing its quiet.</p></div>
+      </div>
+    </div>
   </div>
-  <p class="a cap" style="left:88px;top:1022px;opacity:.7">Left to right, deep shade to daylight. RAL 6024 and Mist carry most pages, Forest and Pine the statements, Moss the details.</p>
+  <p class="a cap" style="left:88px;top:1022px;opacity:.7">Left to right, deep shade to daylight. Sage and Mist carry most pages, Forest and Pine the statements, Moss the details, RAL 6024 every action.</p>
 </section>
 
 <!-- ============ 06 WEBSITE HOMEPAGE ============ -->
@@ -391,7 +404,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 <section class="slide">
   <div class="hdr"><span>Sage Grid · RAL 6024</span><span class="r"><span>Website · Scroll</span><span>07 / 14</span></span></div>
   <h2 class="ttl">The page <em>continues</em></h2>
-  <p class="note"><b>What to notice</b>The rhythm: hairline sections on signal green paper, broken by full-bleed green blocks. Calm, ordered, like turning magazine pages.</p>
+  <p class="note"><b>What to notice</b>The rhythm: hairline sections on sage paper, broken by full-bleed green blocks. Calm, ordered, like turning magazine pages.</p>
 
   <!-- strip labels -->
   <p class="a lbl" style="left:88px;top:222px;"><span style="opacity:.55">01</span>&nbsp;&nbsp;How it works · The range</p>
@@ -417,7 +430,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
           <div><div style="height:560px"><img class="cover" src="assets/img/sg-agave.jpg" alt=""></div><p style="font:500 34px/1 var(--sans);margin-top:24px">Focus pod</p><p style="font:400 28px/1.3 var(--sans);opacity:.68;margin-top:10px">Coming soon<br>A quieter place to think</p></div>
           <div><div style="height:560px;position:relative;overflow:hidden"><img src="assets/img/sg-room.jpg" alt="" style="position:absolute;height:1272px;width:2700px;max-width:none;left:-1985px;top:-330px"></div><p style="font:500 34px/1 var(--sans);margin-top:24px">Hydration station</p><p style="font:400 28px/1.3 var(--sans);opacity:.68;margin-top:10px">Still, sparkling, infused</p></div>
         </div>
-        <div class="hair" style="margin:36px 68px 0;padding-top:26px;display:flex;justify-content:space-between;font:400 30px/1 var(--sans)"><span>Made for open offices</span><span style="opacity:.6">Finishes in Moss, RAL 6024 or Forest</span></div>
+        <div class="hair" style="margin:36px 68px 0;padding-top:26px;display:flex;justify-content:space-between;font:400 30px/1 var(--sans)"><span>Made for open offices</span><span style="opacity:.6">Finishes in Moss, Sage or Forest</span></div>
       </div>
     </div>
   </div>
@@ -471,7 +484,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 <section class="slide">
   <div class="hdr"><span>Sage Grid · RAL 6024</span><span class="r"><span>Website · Product moment</span><span>08 / 14</span></span></div>
   <h2 class="ttl">The <em>lounger</em></h2>
-  <p class="note"><b>What to notice</b>Even the product page feels editorial: round swatches, hairline specs, one Pine action. The photograph does the selling.</p>
+  <p class="note"><b>What to notice</b>Even the product page feels editorial: round swatches, hairline specs, one signal green action. The photograph does the selling.</p>
 
   <div class="tile" style="left:88px;top:226px;width:1092px;height:774px;">
     <img class="cover" src="assets/img/sg-room.jpg" alt="" style="object-position:58% 50%">
@@ -483,7 +496,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 
       <p class="lbl" style="margin-top:26px;font-size:15px;opacity:.6">Model</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font:400 14px/1.3 var(--sans);">
-        <div style="background:var(--pine);color:var(--mist);padding:13px 16px"><b style="display:block;font:500 18px/1.2 var(--sans)">Original</b><span style="opacity:.7">Full length recline</span></div>
+        <div class="acc" style="background:var(--pine);color:var(--mist);padding:13px 16px"><b style="display:block;font:500 18px/1.2 var(--sans)">Original</b><span style="opacity:.7">Full length recline</span></div>
         <div style="box-shadow:inset 0 0 0 1px var(--rule);padding:13px 16px"><b style="display:block;font:500 18px/1.2 var(--sans)">Compact</b><span style="opacity:.6">For smaller corners</span></div>
       </div>
 
@@ -541,7 +554,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
 <section class="slide">
   <div class="hdr"><span>Sage Grid · RAL 6024</span><span class="r"><span>Website · Shop</span><span>09 / 14</span></span></div>
   <h2 class="ttl">Buy the <em>lounger</em></h2>
-  <p class="note"><b>What to notice</b>A standard shop page, kept calm: one large photograph, the price stated plainly, one Pine button to buy.</p>
+  <p class="note"><b>What to notice</b>A standard shop page, kept calm: one large photograph, the price stated plainly, one signal green button to buy.</p>
 
   <div class="browser" style="left:88px;top:226px;width:1744px;height:774px;">
     <div class="bbar"><i></i><i></i><i></i><div class="url"><svg class="i"><use href="#i-lock"/></svg>brandname.com/shop/recovery-lounger</div></div>
@@ -574,7 +587,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
         </div>
         <p class="lbl" style="margin-top:22px;font-size:15px;opacity:.6">Model</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font:400 14px/1.3 var(--sans);">
-          <div style="background:var(--pine);color:var(--mist);padding:12px 18px;display:flex;justify-content:space-between;align-items:center"><b style="font:500 17px/1.2 var(--sans)">Original</b><span style="opacity:.75">$4,950</span></div>
+          <div class="acc" style="background:var(--pine);color:var(--mist);padding:12px 18px;display:flex;justify-content:space-between;align-items:center"><b style="font:500 17px/1.2 var(--sans)">Original</b><span style="opacity:.75">$4,950</span></div>
           <div style="box-shadow:inset 0 0 0 1px var(--rule);padding:12px 18px;display:flex;justify-content:space-between;align-items:center"><b style="font:500 17px/1.2 var(--sans)">Compact</b><span style="opacity:.6">$4,450</span></div>
         </div>
         <p class="lbl" style="margin-top:20px;font-size:15px;display:flex;gap:8px"><span style="opacity:.6">Upholstery</span><span>Moss</span></p>
@@ -604,7 +617,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
   <h2 class="ttl">On the <em>phone</em></h2>
   <p class="note"><b>What to notice</b>The grid survives the small screen: stacked rounded tiles, big type, one pill-shaped action per screen.</p>
 
-  <div class="a" style="left:88px;top:470px;width:1744px;height:530px;background:radial-gradient(60% 95% at 50% 0%, #008550 0%, #8FA585 18%, #5E7A56 34%, #1D3B1A 64%, #081F0A 100%);"></div>
+  <div class="a" style="left:88px;top:470px;width:1744px;height:530px;background:radial-gradient(60% 95% at 50% 0%, #C6D3B8 0%, #8FA585 18%, #5E7A56 34%, #1D3B1A 64%, #081F0A 100%);"></div>
 
   <!-- phone 1: home -->
   <div class="phone" style="left:300px;top:216px;transform:scale(.92);">
@@ -693,7 +706,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
         <b style="font-weight:500">brandname</b><br><span style="opacity:.6">Wellness equipment</span><br>Zero-gravity recovery loungers for the workplace.<br>Ten quiet minutes, built into the office.<br><span style="color:var(--forest);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px">brandname.com</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 0;font:500 13.5px/1 var(--sans);text-align:center">
-        <span style="background:var(--pine);color:var(--mist);padding:9px 0">Follow</span><span style="background:var(--sage);padding:9px 0">Message</span>
+        <span class="acc" style="background:var(--pine);color:var(--mist);padding:9px 0">Follow</span><span style="background:var(--sage);padding:9px 0">Message</span>
       </div>
       <div style="display:flex;gap:11px;padding:12px 16px 0;font:400 11.5px/1 var(--sans);text-align:center">
         <div><span class="avatar-ph" style="width:58px;height:58px;background:var(--glow);box-shadow:0 0 0 1px var(--rule), inset 0 0 0 3px var(--mist)"></span><p style="margin-top:6px">Lounger</p></div>
@@ -897,7 +910,7 @@ svg.i{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6
       <p style="font:400 17px/1.4 var(--sans);margin-top:6px">Zero-gravity recovery loungers and recovery equipment for the workplace.</p>
       <p style="font:400 15px/1.4 var(--sans);color:rgba(29,59,26,.7);margin-top:4px">Workplace recovery · Wellness equipment</p>
       <div style="display:flex;gap:10px;margin-top:14px;font:500 16px/1 var(--sans)">
-        <span style="background:var(--pine);color:var(--mist);padding:11px 22px">+ Follow</span>
+        <span class="acc" style="background:var(--pine);color:var(--mist);padding:11px 22px">+ Follow</span>
         <span style="box-shadow:inset 0 0 0 1px var(--pine);color:var(--pine);padding:11px 22px;display:flex;gap:8px;align-items:center">Visit website<svg class="i" style="width:15px;height:15px"><use href="#i-ne"/></svg></span>
       </div>
       <div style="display:flex;gap:34px;margin-top:16px;font:500 15px/1 var(--sans);color:rgba(29,59,26,.6);border-top:1px solid var(--rule)">

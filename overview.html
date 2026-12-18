@@ -48,7 +48,7 @@
   .s-cover .strips figcaption{ color:var(--pine); }
   .s-cover .strips .p1{ --pw:#D0DBC3; } .s-cover .strips .p1 img{ object-position:4% 50%; }
   .s-cover .strips .p2{ --pw:#C8CAAC; } .s-cover .strips .p2 img{ object-position:50% 30%; }
-  .s-cover .strips .p3{ --pw:#008550; } .s-cover .strips .p3 img{ object-position:50% 50%; }
+  .s-cover .strips .p3{ --pw:#D0DBC3; } .s-cover .strips .p3 figcaption{ background:#008550; color:#fff; padding:9px 14px; border-radius:999px; font-size:16px; } .s-cover .strips .p3 img{ object-position:50% 50%; }
 
   /* 02 how to read */
   .cols2{ position:absolute; left:96px; right:96px; top:372px; display:grid; grid-template-columns:repeat(2,1fr); gap:96px; }
@@ -164,6 +164,8 @@
   .card.a .pal{ gap:8px; } .card.a .pal i{ border-radius:12px; }
   .card.a .open{ border-radius:999px; padding:13px 20px 13px 24px; }
   .cw .sw{ border-radius:28px; }
+  .cw .sw .pill{ position:absolute; right:28px; top:26px; background:#008550; color:#fff; font-style:normal; font-size:16px; font-weight:500; padding:11px 18px; border-radius:999px; }
+  .card.acc .open{ background:#008550; color:#fff; }
   .s-cover .ab .sw{ gap:4px; } .s-cover .ab .sw i{ border-radius:6px; }
 </style></head>
 <body><main class="deck">
@@ -175,7 +177,7 @@
   <div class="strips">
     <figure class="p1"><img src="assets/img/sg-room.jpg" alt=""><figcaption>Sage</figcaption></figure>
     <figure class="p2"><img src="assets/img/sg-glass-profile.jpg" alt=""><figcaption>Oat</figcaption></figure>
-    <figure class="p3"><img src="assets/img/sg-agave.jpg" alt=""><figcaption>RAL<br>6024</figcaption></figure>
+    <figure class="p3"><img src="assets/img/sg-agave.jpg" alt=""><figcaption>RAL 6024</figcaption></figure>
   </div>
   <div class="rule" style="top:auto;bottom:250px"></div>
   <p class="meta">Session 01 · 15 December 2026</p>
@@ -186,7 +188,7 @@
     <div><span class="k">02</span><span class="v">Sage Grid · Oat</span>
       <span class="sw"><i style="background:#081F0A"></i><i style="background:#1D3B1A"></i><i style="background:#799172"></i><i style="background:#C8CAAC"></i><i style="background:#EFF3E9;box-shadow:inset 0 0 0 1px rgba(20,22,15,.15)"></i></span></div>
     <div><span class="k">03</span><span class="v">Sage Grid · RAL 6024</span>
-      <span class="sw"><i style="background:#081F0A"></i><i style="background:#1D3B1A"></i><i style="background:#799172"></i><i style="background:#008550"></i><i style="background:#EFF3E9;box-shadow:inset 0 0 0 1px rgba(20,22,15,.15)"></i></span></div>
+      <span class="sw"><i style="background:#081F0A"></i><i style="background:#1D3B1A"></i><i style="background:#799172"></i><i style="background:#D0DBC3"></i><i style="background:#EFF3E9;box-shadow:inset 0 0 0 1px rgba(20,22,15,.15)"></i><i style="background:#008550;border-radius:50%"></i></span></div>
   </div>
 </section>
 
@@ -198,7 +200,7 @@
   <div class="cols2">
     <div class="col"><span class="n">01</span>
       <h3>What you’ll see</h3>
-      <p>One direction, Sage Grid, in three colourways. The design stays the same. Only the main paper colour changes: Sage, Oat or RAL&nbsp;6024. Today is about discovering which one feels like you.</p>
+      <p>One direction, Sage Grid, in three colourways. The design stays the same. Sage and Oat change the paper colour. RAL&nbsp;6024 keeps the sage paper and adds one bright green for buttons and details. Today is about discovering which one feels like you.</p>
       <p>Then we see each colourway at work: mockups of how it could look on a website and on social media.</p>
     </div>
     <div class="col"><span class="n">02</span>
@@ -261,7 +263,7 @@
         </div>
       </div>
     </article>
-    <article class="card a" style="--pw:#008550">
+    <article class="card a acc" style="--pw:#D0DBC3">
       <a class="hit" href="sage-grid-6024.html" aria-label="Open Sage Grid in RAL 6024"></a>
       <div class="ph">
         <img src="assets/img/sg-room.jpg" alt="Zero-gravity lounger beside a deep green wall">
@@ -270,13 +272,13 @@
       <div class="bd">
         <p class="kick">Sage Grid in</p>
         <h2>RAL 6024</h2>
-        <p class="kw">Bright, alive, confident</p>
+        <p class="kw">Calm, with a clear signal</p>
         <div class="pal">
           <div><i style="background:#081F0A"></i><small>Pine<span>#081F0A</span></small></div>
           <div><i style="background:#1D3B1A"></i><small>Forest<span>#1D3B1A</span></small></div>
-          <div><i style="background:#799172"></i><small>Moss<span>#799172</span></small></div>
-          <div><i style="background:#008550;box-shadow:inset 0 0 0 1px rgba(8,31,10,.35)"></i><small>RAL 6024<span>#008550</span></small></div>
+          <div><i style="background:#D0DBC3;box-shadow:inset 0 0 0 1px rgba(8,31,10,.2)"></i><small>Sage<span>#D0DBC3</span></small></div>
           <div><i style="background:#EFF3E9"></i><small>Mist<span>#EFF3E9</span></small></div>
+          <div><i style="background:#008550"></i><small>RAL 6024<span>accent</span></small></div>
         </div>
         <div class="foot">
           <span class="tyname">Neue Montreal + <em style="font-family:Georgia,serif">Georgia Italic</em></span>
@@ -285,7 +287,7 @@
       </div>
     </article>
   </div>
-  <div class="ftr"><span>Same design in all three files. Only the paper colour changes. Compare them page by page.</span><span>Overview</span></div>
+  <div class="ftr"><span>Same design in all three files. Sage and Oat change the paper, RAL 6024 adds an accent. Compare them page by page.</span><span>Overview</span></div>
 </section>
 
 <!-- 04 · At a glance -->
@@ -301,10 +303,10 @@
       <div class="row"><p class="k">Feeling</p><p class="v">Warm, natural, quiet.</p></div>
       <div class="row"><p class="k">How it reads</p><p class="v">Softer and more human, closer to linen and wood.</p></div>
       <div class="row"><p class="k">Type on it</p><p class="v">Reads easily at every size.</p></div></div>
-    <div class="col3"><div class="sw" style="background:#008550"><b>RAL 6024</b><span>#008550 · paper</span></div>
-      <div class="row"><p class="k">Feeling</p><p class="v">Bright, alive, confident.</p></div>
-      <div class="row"><p class="k">How it reads</p><p class="v">Bold and recognisable. More energy than calm.</p></div>
-      <div class="row"><p class="k">Type on it</p><p class="v">Strong for headlines. Small text needs care.</p></div></div>
+    <div class="col3"><div class="sw" style="background:#D0DBC3;position:relative"><b>RAL 6024</b><span>#008550 · accent on sage</span><i class="pill">Buttons and details</i></div>
+      <div class="row"><p class="k">Feeling</p><p class="v">Calm, with a clear signal.</p></div>
+      <div class="row"><p class="k">How it reads</p><p class="v">As calm as Sage. The green marks every action.</p></div>
+      <div class="row"><p class="k">Type on it</p><p class="v">Reads easily. The green never carries long text.</p></div></div>
   </div>
   <div class="same"><span class="k">What stays the same</span><span>Pine, Forest, Moss and Mist, the editorial grid, the type and the photography.</span></div>
   <div class="ftr"><span>Session 01 · 15 December 2026</span><span>Overview</span></div>
